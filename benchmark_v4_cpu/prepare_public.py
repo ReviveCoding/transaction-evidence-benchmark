@@ -15,16 +15,46 @@ CACHE = ROOT.parent / 'benchmark_v4_runtime'
 SCHEMA = 'e2a68a15cd490750fd6b95e604e4054d7d978d1f'
 TRAJ = '5b04f98b1995ec758d9aba70940d17bb7d2d169b'
 TAU = 'c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4'
+RETAIL_SHA256 = {
+    'tasks.json': '8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8',
+    'db.json': '413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765',
+    'policy.md': '2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467',
+}
+
+
+def input_digest(stream, git_blob):
+    if git_blob:
+        # Git hashes the binary length along with the file contents.
+        return hashlib.sha1(f"blob {os.fstat(stream.fileno()).st_size}\0".encode())
+    return hashlib.sha256()
+
 
 def file_checksum(path, git_blob):
     with path.open("rb") as stream:
-        if not git_blob:
-            return hashlib.file_digest(stream, "sha256").hexdigest()
-        # A Git blob ID includes the size before the first payload byte.
-        hasher = hashlib.sha1(f"blob {os.fstat(stream.fileno()).st_size}\0".encode())
-        while chunk := stream.read(1 << 20):
-            hasher.update(chunk)
-        return hasher.hexdigest()
+        return hashlib.file_digest(stream, lambda: input_digest(stream, git_blob)).hexdigest()
+
+
+def write_stream(source, path, digest):
+    with path.open("wb") as out:
+        while chunk := source.read(1 << 20):
+            out.write(chunk)
+            if digest is not None:
+                digest.update(chunk)
+
+
+def reuse_input(path, pending, wanted, git_blob):
+    previous = os.environ.get("TEB_REUSE_INPUTS")
+    if not previous or wanted is None or not path.is_relative_to(ROOT.parent):
+        return False
+    source = Path(previous) / path.relative_to(ROOT.parent)
+    try:
+        stream = source.open("rb")
+    except (FileNotFoundError, NotADirectoryError, IsADirectoryError, PermissionError):
+        return False
+    with stream:
+        digest = input_digest(stream, git_blob)
+        write_stream(stream, pending, digest)
+    return digest.hexdigest() == wanted
 
 
 def fetch(url, path, wanted=None, git_blob=False):
@@ -33,6 +63,9 @@ def fetch(url, path, wanted=None, git_blob=False):
         return path
     with TemporaryDirectory(dir=path.parent) as folder:
         pending = Path(folder) / path.name
+        if reuse_input(path, pending, wanted, git_blob):
+            pending.replace(path)
+            return path
         for attempt in range(4):
             address = url
             if attempt:
@@ -41,11 +74,8 @@ def fetch(url, path, wanted=None, git_blob=False):
             try:
                 hasher = hashlib.sha256() if wanted is not None and not git_blob else None
                 request = Request(address, headers={"User-Agent": "Benchmark-research-v4"})
-                with urlopen(request, timeout=100) as response, pending.open("wb") as out:
-                    while chunk := response.read(1 << 20):
-                        out.write(chunk)
-                        if hasher is not None:
-                            hasher.update(chunk)
+                with urlopen(request, timeout=100) as response:
+                    write_stream(response, pending, hasher)
                 if wanted is not None:
                     actual = hasher.hexdigest() if hasher is not None else file_checksum(pending, git_blob)
                     if actual != wanted:
@@ -87,8 +117,8 @@ def webshop():
 
 def tau():
     base=f'https://raw.githubusercontent.com/sierra-research/tau2-bench/{TAU}/data/tau2/domains/retail/'
-    for name in ('tasks.json','db.json','policy.md'):
-        fetch(base+name,DATA/'retail'/name)
+    for name, checksum in RETAIL_SHA256.items():
+        fetch(base+name, DATA/'retail'/name, checksum)
     return 'retail'
 
 if __name__=='__main__':

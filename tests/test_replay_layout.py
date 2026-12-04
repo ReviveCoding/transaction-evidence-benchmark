@@ -3,6 +3,7 @@ import json
 import shutil
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -15,6 +16,45 @@ from verify_originals import META, V2, export_originals, open_original
 
 
 class ReplayLayoutTests(unittest.TestCase):
+    def test_independent_splits_share_a_completed_selection(self):
+        splits = {"test_familiar_policy", "test_held_out_mechanisms"}
+        together = threading.Barrier(2, timeout=5)
+        finished = set()
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            evidence = work / "results/evidence"
+            evidence.mkdir(parents=True)
+
+            def run(name, *args):
+                if name == "evidence_run.py":
+                    stage, = args
+                    if stage == "selection":
+                        self.assertIn("development", finished)
+                    if stage in splits:
+                        self.assertIn("selection", finished)
+                        together.wait()
+                    finished.add(stage)
+                else:
+                    self.assertTrue(splits <= finished)
+                    if name == "compare_exports.py":
+                        for report in ("paired_comparisons.csv", "slices.csv"):
+                            (args[-1] / report).write_text(report)
+
+            reproduce.replay_core(work, run, 2)
+            self.assertEqual({p.name for p in evidence.iterdir()}, {"paired_comparisons.csv", "slices.csv"})
+
+    def test_failed_test_split_stops_the_replay_before_reporting(self):
+        stages = []
+
+        def run(name, split):
+            stages.append(split)
+            if split == "test_familiar_policy":
+                raise RuntimeError("split failure")
+
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(RuntimeError, "split failure"):
+            reproduce.replay_core(Path(tmp), run, 1)
+        self.assertEqual(stages, ["development", "selection", "test_familiar_policy"])
+
     def test_core_stages_only_offline_dependencies(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = reproduce.setup(Path(tmp))

@@ -4,7 +4,7 @@
 
 ## 실행
 
-원 실행 환경은 Linux x86-64, Python 3.12.14, SQLite 3.53.1, Node 24.22.3이다. `verify`와 `core`는 NumPy와 pandas를 설치하면 오프라인에서 실행할 수 있다. 아래 설치 명령은 `all`에 쓰는 jsonschema와 Pydantic도 설치한다. `all`은 인터넷과 npm을 사용하며, 필요한 v2 자료를 동봉된 v3 보존본에서 꺼낸다.
+원 실행 환경은 Linux x86-64, Python 3.12.14, SQLite 3.53.1, Node 24.22.3이다. `verify`와 `core`는 NumPy와 pandas를 설치하면 오프라인에서 실행할 수 있다. 아래 설치 명령은 `all`에 쓰는 jsonschema와 Pydantic도 설치한다. 첫 `all` 실행에는 인터넷 연결과 npm이 필요하다. 필요한 v2 자료는 동봉된 v3 보존본에서 꺼낸다.
 
 ```sh
 python -m pip install -r benchmark_v4_cpu/requirements.txt
@@ -15,6 +15,14 @@ python benchmark_v4_cpu/reproduce.py all --output ./new_full_run
 ```
 
 `verify`는 저장된 이력별 마스크, 모델 응답과 공개 과제 점수를 읽어 표를 검산한다. `core`는 새 폴더에 개발·선택·확정 시험을 재생한 뒤 분할 중복, 주문별 오판 상한, 거래 장애, 반례, 다른 슬롯의 기록을 잘못 받은 상황을 검사한다. `all`은 같은 거래 실험에 더해 고정한 세 모델과 CPU 실행 배포본을 내려받고 공개 규칙, 공개 쇼핑, 소매 대화, 항공 검토 양식까지 다시 만든다. 모델 가중치의 합은 732,572,000바이트다. 각 실행에는 빈 출력 폴더를 지정한다. 확정 시험 전에 필드 선택과 비교군을 같은 새 실행에서 동결한다.
+
+`core`와 `all`은 선택을 확정한 뒤 두 시험을 병렬로 실행한다. CPU를 하나만 쓸 수 있으면 순차 실행하며, 메모리를 아끼려면 `--jobs 1`을 지정한다. 전체 실험을 반복할 때는 이전 실행 폴더를 지정할 수 있다.
+
+```sh
+python benchmark_v4_cpu/reproduce.py all --output ./second_full_run --reuse-inputs ./new_full_run
+```
+
+모델 가중치, 실행 파일 압축본, 공개 데이터 파일은 체크섬이 일치하면 새 폴더에 복사한다. 파일이 없거나 내용이 다르면 고정된 출처에서 받는다. npm은 자체 캐시와 배포된 잠금 파일을 사용한다. 모델 응답, 필드 선택, 점수는 매번 새로 계산한다.
 
 처음부터 기존 결정적 결과와 파일별 내용을 대조하려면 배포된 폴더에서 `python benchmark_v4_cpu/cold_core.py`를 실행한다. 임시 디렉터리에 코드와 사양만 복사해 17개 핵심 산출물의 내용을 비교하고 `results/independent_core_reproduction.json`에 근거 해시를 남긴다. gzip은 헤더의 생성 시각을 제외하기 위해 압축 해제 후 비교한다. 같은 장비에서 동일한 모델 가중치와 시드로 반복한 실행에서도 일부 질문의 응답이 달랐다. 전체 실행을 마친 뒤 `python scripts/compare_agents.py ./new_full_run`을 실행하면 개발·확정 시험과 모델별로 동일한 질문에서 선택이 바뀐 횟수와 한쪽 실행에만 등장한 후속 호출 수를 확인할 수 있다.
 

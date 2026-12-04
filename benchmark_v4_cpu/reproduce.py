@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -18,7 +19,7 @@ BASELINE_ARCHIVES = (
     "Benchmark_v2_Experiment_Results.zip",
     "Benchmark_v3_Reproducibility.zip",
 )
-CORE_CHECKS = ("sampling_audit", "stress", "integrity4")
+CORE_CHECKS = ("stress", "integrity4", "sampling_audit")
 FULL_CHECKS = ("legacy_checks", "public_rules", "webshop", "public_traj_replay", "public_retail",
                "retail_score", "retail_scope_replay", "public_question_check", "secondary_analysis",
                "verify_results")
@@ -69,38 +70,72 @@ def setup(target, full=False):
     return work
 
 
+def run_batch(run, commands, jobs):
+    if jobs == 1:
+        for command in commands:
+            run(*command)
+        return
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        futures = [pool.submit(run, *command) for command in commands]
+        try:
+            for future in as_completed(futures):
+                future.result()
+        finally:
+            for future in futures:
+                future.cancel()
+
+
+def replay_core(work, run, jobs):
+    run("evidence_run.py", "development")
+    run("evidence_run.py", "selection")
+    # Both test cohorts read the completed selection lock and write separate exports.
+    splits = ("test_familiar_policy", "test_held_out_mechanisms")
+    run_batch(run, [("evidence_run.py", split) for split in splits], jobs)
+    evidence = work / "results/evidence"
+    with TemporaryDirectory(dir=work / "results") as temp:
+        reports = Path(temp)
+        checks = [(name + ".py",) for name in CORE_CHECKS]
+        checks.append(("compare_exports.py", evidence, work / "freeze/selection_lock.json", reports))
+        run_batch(run, checks, jobs)
+        for name in ("paired_comparisons.csv", "slices.csv"):
+            (reports / name).replace(evidence / name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("verify", "core", "all"))
     parser.add_argument("--output", type=Path, help="New or empty directory for core or all")
+    available = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
+    parser.add_argument("--jobs", type=int, default=min(2, available), metavar="N",
+                        help="Concurrent offline CPU stages (default: up to 2). Use 1 to limit memory.")
+    parser.add_argument("--reuse-inputs", type=Path, metavar="RUN",
+                        help="For all, copy checksum-verified public inputs from a previous run")
     args = parser.parse_args()
     if not __debug__:
         parser.error("Benchmark checks require Python assertions. Unset PYTHONOPTIMIZE and run without -O.")
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    if args.mode != "verify" and args.output is None:
+        parser.error("--output is required for a replay")
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
+    env.pop("TEB_REUSE_INPUTS", None)
+    if args.reuse_inputs is not None:
+        if args.mode != "all" or not args.reuse_inputs.is_dir():
+            parser.error("--reuse-inputs requires mode all and an existing run directory")
+        env["TEB_REUSE_INPUTS"] = str(args.reuse_inputs.resolve())
+    work = ROOT if args.mode == "verify" else setup(args.output, full=args.mode == "all")
 
-    def run(work, name, *arguments):
+    def run(name, *arguments):
         subprocess.run([sys.executable, str(work / name), *arguments], check=True, cwd=work, env=env)
 
     if args.mode == "verify":
-        run(ROOT, "verify_results.py")
+        run("verify_results.py")
         return
-    if args.output is None:
-        parser.error("--output is required for a replay")
-    work = setup(args.output, full=args.mode == "all")
-    for split in ("development", "selection", "test_familiar_policy", "test_held_out_mechanisms"):
-        run(work, "evidence_run.py", split)
-    evidence = work / "results/evidence"
-    with TemporaryDirectory(dir=work / "results") as temp:
-        reports = Path(temp)
-        run(work, "compare_exports.py", evidence, work / "freeze/selection_lock.json", reports)
-        for name in ("paired_comparisons.csv", "slices.csv"):
-            (reports / name).replace(evidence / name)
-    for name in CORE_CHECKS:
-        run(work, name + ".py")
+    replay_core(work, run, args.jobs)
     if args.mode == "core":
         return
 
-    run(work, "prepare_public.py")
+    run("prepare_public.py")
     node = work.parent / "benchmark_v4_runtime/node"
     node.mkdir(parents=True, exist_ok=True)
     for name in ("package.json", "package-lock.json"):
@@ -108,9 +143,9 @@ def main():
     subprocess.run(["npm", "ci", "--prefix", str(node), "--ignore-scripts", "--no-fund", "--no-audit"],
                    check=True, env=env)
     for split in ("development", "locked"):
-        run(work, "agents_cpu.py", split)
+        run("agents_cpu.py", split)
     for name in FULL_CHECKS:
-        run(work, name + ".py")
+        run(name + ".py")
 
 
 if __name__ == "__main__":
