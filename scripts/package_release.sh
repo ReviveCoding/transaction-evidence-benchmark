@@ -11,7 +11,8 @@ name="transaction-evidence-benchmark-$tag"
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 commit=$(git rev-parse --verify "refs/tags/$tag^{commit}")
-git archive --format=zip --prefix="$name/" --output="$scratch/$name.zip" "$commit"
+# Git writes local DOS timestamps into ZIP headers.
+TZ=UTC git archive --format=zip --prefix="$name/" --output="$scratch/$name.zip" "$commit"
 unzip -q "$scratch/$name.zip" -d "$scratch/extracted"
 (
   cd "$scratch/extracted/$name"
