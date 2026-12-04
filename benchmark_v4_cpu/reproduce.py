@@ -44,7 +44,7 @@ def setup(target, full=False):
     modules = ("evidence_run", "traces", "codec4", "prediction_io", "compare_exports", *CORE_CHECKS)
     vendors = ("v2", "v3")
     if full:
-        modules += ("prepare_public", "agents_cpu", *FULL_CHECKS)
+        modules += ("prepare_public", "agents_cpu", "model_transport", *FULL_CHECKS)
         vendors += ("native", "retailbench")
     for name in modules:
         shutil.copy2(ROOT / (name + ".py"), work)

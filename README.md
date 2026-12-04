@@ -25,7 +25,7 @@ python benchmark_v4_cpu/reproduce.py core --output ./new_core_run
 python scripts/compare_core.py ./new_core_run
 ```
 
-Use a new or empty output directory. The verifier aggregates 360,000 stored prediction vectors and 3,864 recorded synthetic model completions. The replay freezes the field and comparator choices before running the two independent test cohorts. It uses up to two CPU workers by default. Pass `--jobs 1` to reduce peak memory. The comparison checks 29 files, including decompressed prediction payloads, and the development statistics after removing elapsed time.
+Use a new or empty output directory. Each full replay launches its model servers on private Unix sockets. For a standalone model replay, pass the same fresh `--output DIR` to `agents_cpu.py development` and `agents_cpu.py locked` so the latter can verify the development lock. An explicit `--port` uses authenticated loopback TCP on Linux. The verifier aggregates 360,000 stored prediction vectors and 3,864 recorded synthetic model completions. The replay freezes the field and comparator choices before running the two independent test cohorts. It uses up to two CPU workers by default. Pass `--jobs 1` to reduce peak memory. The comparison checks 29 files, including decompressed prediction payloads, and the development statistics after removing elapsed time.
 
 For a second full replay, pass `--reuse-inputs ./previous_full_run` to `all` to reuse model weights and public inputs whose checksums match. Each run generates its own model responses and scores. [Full reproduction guide](benchmark_v4_cpu/README.md)
 

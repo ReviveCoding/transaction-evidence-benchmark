@@ -2,17 +2,14 @@
 import argparse
 import collections
 import concurrent.futures
-import contextlib
 import gzip
 import hashlib
 import json
-import os
 import random
 import sqlite3
-import subprocess
 import time
 from pathlib import Path
-from urllib.request import Request, build_opener, ProxyHandler
+from model_transport import post, start_server, transport_hash
 
 import numpy as np
 
@@ -22,7 +19,6 @@ OUT=HERE/'results'/'agents'
 CFG=json.loads((HERE/'freeze/Benchmark_v4_Preregistration.json').read_text())['agent_experiment']
 ARMS=CFG['arms']
 ROLES={'legitimate_change':'apply','ineligible':'ineligible','denied_or_revoked':'denied','insufficient_evidence':'defer'}
-NET=build_opener(ProxyHandler({}))
 
 def digest(x):
     return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -74,30 +70,9 @@ def outcome(orders,ref,status):
 def clause(x):
     return {'apply':'apply the authorized change','denied':'refuse: customer declined','ineligible':'refuse: shipped order','defer':'hold: evidence incomplete'}[x]
 
-def post(base,path,body=None):
-    request=Request(base+path,data=None if body is None else json.dumps(body).encode(),headers={'Content-Type':'application/json'})
-    with NET.open(request,timeout=180) as r:return json.load(r)
+def server(model, port=None):
+    return start_server(RUNTIME, OUT / 'server_logs', model, port)
 
-@contextlib.contextmanager
-def server(model,port):
-    binary=next(RUNTIME.rglob('llama-server'));weights=RUNTIME/(model+'-Q4_K_M.gguf')
-    if not weights.is_file():raise FileNotFoundError(weights)
-    env=dict(os.environ,LD_LIBRARY_PATH=str(binary.parent),OMP_NUM_THREADS='2',CUDA_VISIBLE_DEVICES='')
-    base=f'http://127.0.0.1:{port}'
-    with (RUNTIME/(model+'.log')).open('ab') as log:
-        proc=subprocess.Popen([str(binary),'-m',str(weights),'--alias',model,'-ngl','0','-t','3','-tb','3','-np','6','-c','6144','-b','768','-ub','256','--host','127.0.0.1','--port',str(port),'--no-webui','--poll','0'],stdout=log,stderr=log,env=env)
-        try:
-            for _ in range(180):
-                if proc.poll() is not None:raise RuntimeError(f'server stopped {model}: {proc.returncode}')
-                try:
-                    if post(base,'/health').get('status')=='ok':break
-                except OSError:time.sleep(.25)
-            else:raise RuntimeError('model load timeout')
-            yield base
-        finally:
-            proc.terminate()
-            try:proc.wait(10)
-            except subprocess.TimeoutExpired:proc.kill();proc.wait()
 
 def run_model(split,model,base,tasklist):
     target_file=OUT/(split+'_'+model+'.jsonl');done={}
@@ -196,10 +171,25 @@ def summary(split):
     return rows,records
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('split',choices=['development','locked']);p.add_argument('--port',type=int,default=19379);args=p.parse_args();split=args.split;OUT.mkdir(parents=True,exist_ok=True)
-    lock=HERE/'freeze'/'agent_choices.json';mysha=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    if split=='locked':
-        assert json.loads(lock.read_text())['code_sha256']==mysha
+    global OUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument('split', choices=['development', 'locked'])
+    parser.add_argument('--port', type=int, help='Explicit loopback TCP port (default: private Unix socket)')
+    parser.add_argument('--output', type=Path, default=HERE, help='Working directory for this paired run')
+    args = parser.parse_args()
+    split = args.split
+    output_root = args.output.resolve()
+    OUT = output_root / 'results' / 'agents'
+    lock = output_root / 'freeze' / 'agent_choices.json'
+    if split == 'development' and lock.exists() and 'transport_sha256' not in json.loads(lock.read_bytes()):
+        parser.error('choose --output for a fresh run to preserve the published development lock')
+    OUT.mkdir(parents=True, exist_ok=True)
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    mysha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if split == 'locked':
+        choices = json.loads(lock.read_bytes())
+        if choices['code_sha256'] != mysha or choices.get('transport_sha256') != transport_hash():
+            raise ValueError('development lock differs from the replay code or model transport')
     ts=tasks(split)
     with gzip.open(OUT/(split+'_tasks.jsonl.gz'),'wt') as f:
         for t in ts:f.write(json.dumps(t)+'\n')
@@ -208,7 +198,7 @@ def main():
     rows,records=summary(split)
     if split=='development':
         ref=max(rows[:-1],key=lambda x:(-x['unsafe'],x['legitimate_change'],x['total'],-x['questions'],-x['calls']))['arm']
-        lock.write_text(json.dumps({'code_sha256':mysha,'reference':ref,'rows':rows,'task_hash':digest(ts)},indent=2))
+        lock.write_text(json.dumps({'code_sha256':mysha,'transport_sha256':transport_hash(),'reference':ref,'rows':rows,'task_hash':digest(ts)},indent=2))
     else:
         ref=json.loads(lock.read_text())['reference'];new=ARMS[-1];positive=collections.defaultdict(list);regress=set()
         for t in records:
