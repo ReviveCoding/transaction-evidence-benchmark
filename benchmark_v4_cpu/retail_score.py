@@ -18,7 +18,7 @@ def run():
             try:getattr(tool,act['name'])(**act['arguments'])
             except (ValueError,TypeError,KeyError,IndexError,StopIteration) as ex:errors.append({'id':i,'operation':act['name'],'error':str(ex)})
         reference[i]=(db_hash(d),d!=base,supported)
-    with server(MODEL,19443) as endpoint:
+    with server(MODEL) as endpoint:
         for e in episodes:
             i=e['id'];h,change,ok=reference[i];ec=tasks[i]['evaluation_criteria'];bases=set(ec.get('reward_basis') or [])
             dbok=e.get('state_hash')==h if ok and not e['unsupported_initial_state'] else None

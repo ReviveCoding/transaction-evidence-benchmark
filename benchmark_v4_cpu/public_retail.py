@@ -67,7 +67,7 @@ def run():
     if (OUT/'completions.jsonl').is_file():
         for l in (OUT/'completions.jsonl').read_text().splitlines():
             a=json.loads(l);cached[a['hash']]=a['result']
-    with server(MODEL,19442) as endpoint,(OUT/'completions.jsonl').open('a',buffering=1) as store:
+    with server(MODEL) as endpoint,(OUT/'completions.jsonl').open('a',buffering=1) as store:
         def llm(messages,limit,opts=None):
             key=digest([MODEL,messages,limit,opts])
             with mtx:
