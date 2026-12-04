@@ -34,6 +34,8 @@ python benchmark_v4_cpu/compare_exports.py benchmark_v4_cpu/results/evidence \
   benchmark_v4_cpu/freeze/selection_lock.json ./paired-reports
 ```
 
+Fresh model inference can give different choices for the same inputs, even with the same weights, seed and host. After a full run, compare its model logs with the archived choices using `python scripts/compare_agents.py ./new_full_run`. The report counts changed answers to shared prompts and calls that occur in only one run when an earlier answer changes the interaction.
+
 ## Continuous integration and delivery
 
 GitHub Actions runs the integrity checks and independent CPU replay on pull requests, pushes to main and version tags. Manual runs are also available. A pushed version tag publishes the tagged source, results, reports and checksums as a ZIP after the replay passes. Download the ZIP and its SHA-256 file from the same release into an empty directory, then run `sha256sum --check ./*.sha256` there. [Workflow](.github/workflows/benchmark.yml)
