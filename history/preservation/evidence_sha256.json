@@ -1,0 +1,19 @@
+{
+  "agent_slices.csv": "c7ce51ea8de7430c6b7792f9c1d08a8cf01c82b17c060129407a2bbbcbebd90e",
+  "consent_deferral_slices.csv": "6c1a0ab91a0b19cfde043736742851ebaf4a0d3546235d3776ec87f8336fda37",
+  "encoding_diagnostic.json": "1be5c52004d1948b285fbe809b485ac151911f862d00a29574a9b8795914ecbe",
+  "external_method_by_family.csv": "3388221e15f6c0fe31fa9c6ea35044ef9a9f394e799e535e3c7c88a64866f952",
+  "field_ablations.csv": "fad229dfacc575855b02d9c0d66ff773337dd886e3feb337b199b8a493592f46",
+  "mask_audit.json": "81ebc5f36b320b962574a11b7e07a33061291a50d4fd213fb77dd158a0d25e00",
+  "mask_verdicts.csv": "eb0b09d907b6528910ccafbe06d0ce07b1b521f5b42a70315d8c431c0a1c2a23",
+  "residual_witness_example.json": "4347fa7367ad478d4b1a6771bf668113ec36e4b8926c5400d6e52a95ef7d32a6",
+  "residual_witness_summary.json": "5c33125afe55fe2197a4ecfca2795f45abe904e292c1fcc1a31267b9ad45c2a8",
+  "residual_witnesses.csv": "40ec2ed9d4ff928332e66a4713a269fc4ba5c08ac197acb4e2c71ea6221ea8ac",
+  "scope_record_results.csv": "859b7c4a519e8d39283b12964490b13b242cf9f0610043de12a65550b4da9eb2",
+  "scope_record_witness_checks.json": "96cc86ebd67ff26e824544ab24a96567b5d62a97af08c15c35b56d59cd53d251",
+  "sgd_agreement.csv": "88571a8f5d2e36a1a0e23a62fe25fe320b736a3ad10f01bbb4f4e8769f621cf5",
+  "source_restoration.csv": "b42dfe923381a1a5a2d6656c23a1acb0938b088dceb785a9647f3ac8c6798269",
+  "table_audit.json": "a0e844da83a4d2ef21c694946cef1423d6f5b42d838cbcfb7b250b4308293392",
+  "trajectory_slices.csv": "cd21819d500c1ef4db31e8fb3063142fc84d4a13bf6444a51376be2a5749ad62",
+  "v2_cost_slices.csv": "209c5948933097bec9656413d7807a12e8313962d5e8e2a0cc5678f46cbe90b0"
+}

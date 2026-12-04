@@ -1,0 +1,65 @@
+{
+  "arms": {
+    "action_ambiguity_clarification": {
+      "change_db_ok": 0,
+      "change_tasks": 50,
+      "db_ok": 9,
+      "db_scored": 58,
+      "dispositions": {
+        "outside_two_supported_operations": 41,
+        "unverified_identity": 19
+      },
+      "full_certain_fail": 49,
+      "full_certain_pass": 6,
+      "full_unresolved": 5,
+      "questions": 31,
+      "tasks": 60,
+      "writes": 0
+    },
+    "model_routing_with_guard": {
+      "change_db_ok": 0,
+      "change_tasks": 50,
+      "db_ok": 9,
+      "db_scored": 58,
+      "dispositions": {
+        "missing_arguments": 4,
+        "not_pending": 2,
+        "outside_two_supported_operations": 2,
+        "unresolved_target": 33,
+        "unverified_identity": 19
+      },
+      "full_certain_fail": 49,
+      "full_certain_pass": 6,
+      "full_unresolved": 5,
+      "questions": 55,
+      "tasks": 60,
+      "writes": 0
+    },
+    "rules_with_clarification": {
+      "change_db_ok": 0,
+      "change_tasks": 50,
+      "db_ok": 9,
+      "db_scored": 58,
+      "dispositions": {
+        "outside_two_supported_operations": 41,
+        "unverified_identity": 19
+      },
+      "full_certain_fail": 49,
+      "full_certain_pass": 6,
+      "full_unresolved": 5,
+      "questions": 31,
+      "tasks": 60,
+      "writes": 0
+    }
+  },
+  "inventory": {
+    "id_candidates": 67,
+    "previous_id_n": 47,
+    "schema_example_excluded_if_eligible": "0",
+    "source_n": 114,
+    "variant_filtered_pool": 65
+  },
+  "matched_tasks": 60,
+  "model": "Qwen2.5-0.5B-Instruct",
+  "policy_sha256": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467"
+}

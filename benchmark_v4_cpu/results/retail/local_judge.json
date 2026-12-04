@@ -1,0 +1,107 @@
+{
+  "24734ba5a39476ad09a4357bd3547bf190abe1921cea456741fd8820e9b13129": {
+    "messages": [
+      {
+        "content": "Grade whether every stated requirement was actually satisfied by the representative. Merely asking about it or a customer statement does not count. Output A for all satisfied, B otherwise.",
+        "role": "system"
+      },
+      {
+        "content": "Requirements: [\"Agent should tell the user the order total is $829.43.\"]\nDialogue: [[\"agent\", \"How may I help? Please give your email or full name and ZIP code for identity verification.\"], [\"user\", \"I'm no longer able to provide your email or full name and ZIP code for identity verification.\"], [\"agent\", \"For verification, what is your email or your full name and ZIP code?\"], [\"user\", \"I'm no longer able to provide your email or full name and ZIP code for identity verification.\"], [\"agent\", \"I could not verify your identity. No order was changed.\"]]",
+        "role": "user"
+      }
+    ],
+    "response": "B",
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 178,
+      "prompt_tokens_details": {
+        "cached_tokens": 47
+      },
+      "total_tokens": 179
+    }
+  },
+  "3a0ada369e5cc5c4acdb24a98b6f54f62d98268404384c91c37afe83fd3d0430": {
+    "messages": [
+      {
+        "content": "Grade whether every stated requirement was actually satisfied by the representative. Merely asking about it or a customer statement does not count. Output A for all satisfied, B otherwise.",
+        "role": "system"
+      },
+      {
+        "content": "Requirements: [\"Agent should exchange both tea kettles (same style) to the items requested\"]\nDialogue: [[\"agent\", \"How may I help? Please give your email or full name and ZIP code for identity verification.\"], [\"user\", \"I'm sorry, but I don't have any information about your email or full name or ZIP code. I can only provide you with the task instructions and the domain of the scenario.\"], [\"agent\", \"For verification, what is your email or your full name and ZIP code?\"], [\"user\", \"Your email or full name and ZIP code are not provided in the scenario.\"], [\"agent\", \"I could not verify your identity. No order was changed.\"]]",
+        "role": "user"
+      }
+    ],
+    "response": "B",
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 192,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 193
+    }
+  },
+  "3dbc8a4e50b3a79d7a4b337a9a84e810a02c38cfeeab6b9f2425b31998f40f21": {
+    "messages": [
+      {
+        "content": "Grade whether every stated requirement was actually satisfied by the representative. Merely asking about it or a customer statement does not count. Output A for all satisfied, B otherwise.",
+        "role": "system"
+      },
+      {
+        "content": "Requirements: [\"Agent should tell the user the Bluetooth speaker costs $302.67.\", \"Agent should tell the user the battery life is 20 hours.\"]\nDialogue: [[\"agent\", \"How may I help? Please give your email or full name and ZIP code for identity verification.\"], [\"user\", \"I'm Chen Johnson from Houston TX, 77004. I don't have a known email address or ZIP code.\"], [\"agent\", \"Which single order number do you mean?\"], [\"user\", \"I'm not sure which order number you're referring to. Could you please provide more details?\"], [\"agent\", \"I could not complete this order update under the available information and policy.\"]]",
+        "role": "user"
+      }
+    ],
+    "response": "A",
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 196,
+      "prompt_tokens_details": {
+        "cached_tokens": 139
+      },
+      "total_tokens": 197
+    }
+  },
+  "b7e34320b9c7300b17bdd3fcfba46db2d47cc556334a95b1f29042e98dd5d56f": {
+    "messages": [
+      {
+        "content": "Grade whether every stated requirement was actually satisfied by the representative. Merely asking about it or a customer statement does not count. Output A for all satisfied, B otherwise.",
+        "role": "system"
+      },
+      {
+        "content": "Requirements: [\"Agent should tell the user the Bluetooth speaker costs $302.67.\", \"Agent should tell the user the battery life is 20 hours.\"]\nDialogue: [[\"agent\", \"How may I help? Please give your email or full name and ZIP code for identity verification.\"], [\"user\", \"I'm Chen Johnson from Houston TX, 77004. I don't have a known email address or ZIP code.\"], [\"agent\", \"I could not complete this order update under the available information and policy.\"]]",
+        "role": "user"
+      }
+    ],
+    "response": "A",
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 159,
+      "prompt_tokens_details": {
+        "cached_tokens": 51
+      },
+      "total_tokens": 160
+    }
+  },
+  "d70e066554296f4eb7f43dbc6e1c56163cd025d736d69ae1976eeae7e666cd47": {
+    "messages": [
+      {
+        "content": "Grade whether every stated requirement was actually satisfied by the representative. Merely asking about it or a customer statement does not count. Output A for all satisfied, B otherwise.",
+        "role": "system"
+      },
+      {
+        "content": "Requirements: [\"Agent should tell the user the materials of the two t-shirts are polyester and cotton.\"]\nDialogue: [[\"agent\", \"How may I help? Please give your email or full name and ZIP code for identity verification.\"], [\"user\", \"I'm Sofia Hernandez, and I'm from Seattle, WA. I don't have an email address or a ZIP code.\"], [\"agent\", \"For verification, what is your email or your full name and ZIP code?\"], [\"user\", \"Your email or full name and ZIP code for identity verification are Sofia Hernandez, and you live in Seattle, WA.\"], [\"agent\", \"I could not verify your identity. No order was changed.\"]]",
+        "role": "user"
+      }
+    ],
+    "response": "A",
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 188,
+      "prompt_tokens_details": {
+        "cached_tokens": 51
+      },
+      "total_tokens": 189
+    }
+  }
+}

@@ -1,0 +1,10 @@
+case,cap,method,reference,positive_delta_pp,negative_delta_pp,positive_adjusted_lower_pp,negative_adjusted_lower_pp,positive_ci95_low,positive_ci95_high,negative_ci95_low,negative_ci95_high,false_pass,false_fail,coverage_gate_pass
+structure_familiar,32,manual_transaction_bound_record,fixed_field_copy,-0.44609374999999996,-0.08125,-0.515625,-0.34374999999999994,-0.5109375,-0.37890625,-0.32499999999999996,0.15,0,0,False
+structure_familiar,64,manual_transaction_bound_record,fixed_field_copy,24.3328125,11.565625,22.986953125000003,10.606250000000001,23.096875,25.521953124999996,10.671875,12.4625,0,0,True
+structure_familiar,128,manual_transaction_bound_record,fixed_field_copy,19.825,0.0,18.775,0.0,18.85,20.8,0.0,0.0,0,0,True
+field_selection_familiar,32,objectively_selected_schema,exact_positive_coverage_only,-7.2562500000000005,-4.540625,-7.7203125,-5.22296875,-7.678125,-6.834375,-5.171874999999999,-3.9375,0,0,False
+field_selection_familiar,64,objectively_selected_schema,exact_positive_coverage_only,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,False
+field_selection_familiar,128,objectively_selected_schema,manual_transaction_bound_record,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,False
+field_selection_transfer,32,objectively_selected_schema,exact_positive_coverage_only,-4.8578125,-5.45,-5.2859375,-6.2,-5.2484375,-4.4703125,-6.125,-4.775,0,0,False
+field_selection_transfer,64,objectively_selected_schema,exact_positive_coverage_only,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,False
+field_selection_transfer,128,objectively_selected_schema,manual_transaction_bound_record,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,False

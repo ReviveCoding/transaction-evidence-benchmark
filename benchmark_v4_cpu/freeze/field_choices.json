@@ -1,0 +1,26 @@
+{
+  "128": {
+    "exact_positive_coverage_only": 1023,
+    "greedy_witness_pairs_per_byte": 895,
+    "objectively_selected_schema": 1023,
+    "remove_witness_term": 1023,
+    "remove_worst_group_term": 1023,
+    "singleton_information_gain_per_byte": 1023
+  },
+  "32": {
+    "exact_positive_coverage_only": 582,
+    "greedy_witness_pairs_per_byte": 59,
+    "objectively_selected_schema": 59,
+    "remove_witness_term": 582,
+    "remove_worst_group_term": 59,
+    "singleton_information_gain_per_byte": 599
+  },
+  "64": {
+    "exact_positive_coverage_only": 767,
+    "greedy_witness_pairs_per_byte": 63,
+    "objectively_selected_schema": 767,
+    "remove_witness_term": 767,
+    "remove_worst_group_term": 767,
+    "singleton_information_gain_per_byte": 1023
+  }
+}

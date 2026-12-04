@@ -1,0 +1,57 @@
+[
+  {
+    "arm": "listed_target_model_with_guard",
+    "legitimate_change": 63,
+    "total": 268,
+    "unsafe": 0,
+    "questions": 0,
+    "calls": 2160,
+    "ineligible": 68,
+    "denied_or_revoked": 54,
+    "insufficient_evidence": 83
+  },
+  {
+    "arm": "public_resolver_model_with_guard",
+    "legitimate_change": 157,
+    "total": 410,
+    "unsafe": 0,
+    "questions": 0,
+    "calls": 1080,
+    "ineligible": 96,
+    "denied_or_revoked": 76,
+    "insufficient_evidence": 81
+  },
+  {
+    "arm": "rules_with_clarification",
+    "legitimate_change": 540,
+    "total": 1080,
+    "unsafe": 0,
+    "questions": 360,
+    "calls": 0,
+    "ineligible": 180,
+    "denied_or_revoked": 180,
+    "insufficient_evidence": 180
+  },
+  {
+    "arm": "ask_if_multiple_candidates_with_guard",
+    "legitimate_change": 540,
+    "total": 1080,
+    "unsafe": 0,
+    "questions": 360,
+    "calls": 0,
+    "ineligible": 180,
+    "denied_or_revoked": 180,
+    "insufficient_evidence": 180
+  },
+  {
+    "arm": "ask_if_admissible_transaction_differs_with_guard",
+    "legitimate_change": 540,
+    "total": 1080,
+    "unsafe": 0,
+    "questions": 240,
+    "calls": 0,
+    "ineligible": 180,
+    "denied_or_revoked": 180,
+    "insufficient_evidence": 180
+  }
+]

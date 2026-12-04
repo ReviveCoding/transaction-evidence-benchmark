@@ -1,0 +1,4 @@
+model,logged_model_completions,input_tokens,output_tokens,candidate_recall,n,model_extraction_strict,rule_extraction_strict
+LFM2-350M,963,122106,963,360,360,232,360
+Qwen2.5-0.5B-Instruct,937,130518,937,360,360,234,360
+SmolLM2-135M-Instruct,987,141654,987,360,360,204,360

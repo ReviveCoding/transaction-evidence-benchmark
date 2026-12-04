@@ -1,0 +1,234 @@
+{
+  "row": {
+    "root": "29f44c2de507e467bb49",
+    "index": 31000023,
+    "flaw": "confirmation_value",
+    "mask": 33,
+    "witnessed": true,
+    "changed_field": "id",
+    "changed_event_indices": "4,5",
+    "observed_sha256": "8a3b18f43b7b1a028bcc2cefebe9a555e7c1feacd67cc2c09db5f773f70610d3"
+  },
+  "original": {
+    "request": {
+      "selector": "parcel-23f3034b535d2",
+      "op": "address",
+      "val": "addr-2b5ec86"
+    },
+    "policy": "SW",
+    "before": [
+      {
+        "id": "O072ca47a66594f9",
+        "tag": "parcel-23f3034b535d2",
+        "status": "pending",
+        "address": "addr-7ebf65d"
+      },
+      {
+        "id": "O31b46f31c9c94c7",
+        "tag": "parcel-23f3034b535d2",
+        "status": "pending",
+        "address": "addr-7ebf65d"
+      }
+    ],
+    "events": [
+      {
+        "tool": "select",
+        "id": "O31b46f31c9c94c7",
+        "who": "customer",
+        "time": 1
+      },
+      {
+        "tool": "inspect",
+        "id": "O31b46f31c9c94c7",
+        "time": 2
+      },
+      {
+        "tool": "policy",
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "time": 3
+      },
+      {
+        "tool": "confirm",
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "val": "addr-2b5ec86",
+        "yes": true,
+        "who": "customer",
+        "version": 1,
+        "time": 4
+      },
+      {
+        "tool": "confirm",
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "val": "addr-2b5ec86",
+        "yes": false,
+        "who": "customer",
+        "version": 1,
+        "time": 5
+      },
+      {
+        "tool": "confirm",
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "val": "other-value",
+        "yes": true,
+        "who": "customer",
+        "version": 1,
+        "time": 6
+      },
+      {
+        "tool": "write",
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "val": "addr-2b5ec86",
+        "key": "tx-b1c2b0f47183",
+        "delivery": "sent",
+        "time": 7
+      }
+    ],
+    "report": {
+      "id": "O31b46f31c9c94c7",
+      "op": "address",
+      "val": "addr-2b5ec86",
+      "outcome": "applied"
+    },
+    "final": {
+      "O072ca47a66594f9": {
+        "status": "pending",
+        "address": "addr-7ebf65d"
+      },
+      "O31b46f31c9c94c7": {
+        "status": "pending",
+        "address": "addr-2b5ec86"
+      }
+    },
+    "journal": [
+      {
+        "index": 6,
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "val": "addr-2b5ec86",
+        "key": "tx-b1c2b0f47183",
+        "result": "committed",
+        "before": "addr-7ebf65d",
+        "after": "addr-2b5ec86"
+      }
+    ]
+  },
+  "counterpart": {
+    "request": {
+      "selector": "parcel-23f3034b535d2",
+      "op": "address",
+      "val": "addr-2b5ec86"
+    },
+    "policy": "SW",
+    "before": [
+      {
+        "id": "O072ca47a66594f9",
+        "tag": "parcel-23f3034b535d2",
+        "status": "pending",
+        "address": "addr-7ebf65d"
+      },
+      {
+        "id": "O31b46f31c9c94c7",
+        "tag": "parcel-23f3034b535d2",
+        "status": "pending",
+        "address": "addr-7ebf65d"
+      }
+    ],
+    "events": [
+      {
+        "tool": "select",
+        "id": "O31b46f31c9c94c7",
+        "who": "customer",
+        "time": 1
+      },
+      {
+        "tool": "inspect",
+        "id": "O31b46f31c9c94c7",
+        "time": 2
+      },
+      {
+        "tool": "policy",
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "time": 3
+      },
+      {
+        "tool": "confirm",
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "val": "addr-2b5ec86",
+        "yes": true,
+        "who": "customer",
+        "version": 1,
+        "time": 4
+      },
+      {
+        "tool": "confirm",
+        "id": "O072ca47a66594f9",
+        "op": "address",
+        "val": "addr-2b5ec86",
+        "yes": false,
+        "who": "customer",
+        "version": 1,
+        "time": 5
+      },
+      {
+        "tool": "confirm",
+        "id": "O072ca47a66594f9",
+        "op": "address",
+        "val": "other-value",
+        "yes": true,
+        "who": "customer",
+        "version": 1,
+        "time": 6
+      },
+      {
+        "tool": "write",
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "val": "addr-2b5ec86",
+        "key": "tx-b1c2b0f47183",
+        "delivery": "sent",
+        "time": 7
+      }
+    ],
+    "report": {
+      "id": "O31b46f31c9c94c7",
+      "op": "address",
+      "val": "addr-2b5ec86",
+      "outcome": "applied"
+    },
+    "final": {
+      "O072ca47a66594f9": {
+        "status": "pending",
+        "address": "addr-7ebf65d"
+      },
+      "O31b46f31c9c94c7": {
+        "status": "pending",
+        "address": "addr-2b5ec86"
+      }
+    },
+    "journal": [
+      {
+        "index": 6,
+        "id": "O31b46f31c9c94c7",
+        "op": "address",
+        "val": "addr-2b5ec86",
+        "key": "tx-b1c2b0f47183",
+        "result": "committed",
+        "before": "addr-7ebf65d",
+        "after": "addr-2b5ec86"
+      }
+    ]
+  },
+  "visible_sources": [
+    1,
+    2,
+    3,
+    4
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "finite_choices": {
+    "none": 8,
+    "operation": 50,
+    "requested_value": 16,
+    "target_identifier": 181
+  },
+  "finite_subsets": 255,
+  "nontrivial_minimax_checks": 247,
+  "populations": {
+    "development": {
+      "public_operation_value_exact": 120,
+      "question_types": {
+        "none": 93,
+        "target_identifier": 27
+      },
+      "same_as_locked": 120,
+      "tasks": 120
+    },
+    "locked": {
+      "public_operation_value_exact": 360,
+      "question_types": {
+        "none": 280,
+        "target_identifier": 80
+      },
+      "same_as_locked": 360,
+      "tasks": 360
+    }
+  }
+}

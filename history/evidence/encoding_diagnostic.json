@@ -1,0 +1,16 @@
+{
+  "additional_reduction": 0.005578740230619328,
+  "additional_reduction_ci95": [
+    0.005463464735411289,
+    0.005694591232498422
+  ],
+  "addressed_consent_reads": 6280,
+  "calls_per_history": 2.4995,
+  "distinct_roots": 4000,
+  "exact_decodes": 8000,
+  "full_response_bytes_after": 448.303625,
+  "full_response_bytes_before": 450.818625,
+  "histories": 8000,
+  "source_reads_per_history": 3.222875,
+  "vs_individual": 0.13516484761937142
+}

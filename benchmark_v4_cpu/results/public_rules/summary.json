@@ -1,0 +1,44 @@
+{
+  "ajv_unsupported": 0,
+  "ajv_wrong": 13,
+  "cases": 287,
+  "delta_at_100": 1,
+  "detectable": 141,
+  "direction_counts": {
+    "direction_family": {
+      "false_accept": 24,
+      "false_reject": 52
+    },
+    "interleave": {
+      "false_accept": 24,
+      "false_reject": 55
+    },
+    "mutation": {
+      "false_accept": 24,
+      "false_reject": 51
+    },
+    "paired": {
+      "false_accept": 24,
+      "false_reject": 55
+    }
+  },
+  "families": [
+    "dependentRequired",
+    "dependentSchemas",
+    "maxContains",
+    "minContains",
+    "prefixItems",
+    "unevaluatedItems",
+    "unevaluatedProperties"
+  ],
+  "family_bootstrap_ci95": [
+    0.0,
+    3.0
+  ],
+  "hidden": 245,
+  "python_wrong": 0,
+  "rank_sha256": "c92517892ba9954ffa770138ff3165fcc619d91369ae7597172dec453c5d0c56",
+  "removed": {},
+  "schemas": 98,
+  "shared_wrong": 0
+}

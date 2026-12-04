@@ -1,0 +1,100 @@
+{
+  "comparisons": [
+    {
+      "cluster_ci95": [
+        -0.34,
+        -0.023255813953488372
+      ],
+      "delta": -0.19148936170212766,
+      "groups": 19,
+      "n": 47,
+      "reference": "first_mutation",
+      "slice": "all"
+    },
+    {
+      "cluster_ci95": [
+        -0.07847058823529408,
+        0.15555555555555556
+      ],
+      "delta": 0.0425531914893617,
+      "groups": 19,
+      "n": 47,
+      "reference": "last",
+      "slice": "all"
+    },
+    {
+      "cluster_ci95": [
+        -0.2549019607843137,
+        0.13636363636363635
+      ],
+      "delta": -0.06382978723404255,
+      "groups": 19,
+      "n": 47,
+      "reference": "policy_cue_frozen",
+      "slice": "all"
+    },
+    {
+      "cluster_ci95": [
+        -0.32653061224489793,
+        -0.02
+      ],
+      "delta": -0.1702127659574468,
+      "groups": 19,
+      "n": 47,
+      "reference": "policy_cue_webshop",
+      "slice": "all"
+    },
+    {
+      "cluster_ci95": [
+        -0.34146341463414637,
+        0.029411764705882353
+      ],
+      "delta": -0.15789473684210525,
+      "groups": 19,
+      "n": 38,
+      "reference": "first_mutation",
+      "slice": "21+"
+    },
+    {
+      "cluster_ci95": [
+        0.0,
+        0.22857142857142856
+      ],
+      "delta": 0.10526315789473684,
+      "groups": 19,
+      "n": 38,
+      "reference": "last",
+      "slice": "21+"
+    },
+    {
+      "cluster_ci95": [
+        -0.3555952380952381,
+        0.034482758620689655
+      ],
+      "delta": -0.15789473684210525,
+      "groups": 19,
+      "n": 38,
+      "reference": "policy_cue_frozen",
+      "slice": "21+"
+    },
+    {
+      "cluster_ci95": [
+        -0.34146341463414637,
+        0.029411764705882353
+      ],
+      "delta": -0.15789473684210525,
+      "groups": 19,
+      "n": 38,
+      "reference": "policy_cue_webshop",
+      "slice": "21+"
+    }
+  ],
+  "eligible": 47,
+  "excluded": {
+    "GPT-4o_004_chat_b000_t00_e03-21a3a421": "inspected_task_family",
+    "Llama3.3-70B-Turbo_004_webshop_task_004": "inspected_task_family",
+    "Qwen3-8B_004_chat_b000_t00_e03-d2034edc": "inspected_task_family"
+  },
+  "ranks_sha256": "6cbe82b3d714708e602d8f34b12e18c52bfc6ea493984b3d8d964c69531491b5",
+  "source_trajectories": 50
+}

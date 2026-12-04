@@ -1,0 +1,124 @@
+{
+  "agent": {
+    "listed": {
+      "after": 49,
+      "before": 40,
+      "blocked": 68,
+      "delta_ci95_by_task": [
+        0.01694915254237288,
+        0.06382978723404255
+      ],
+      "gains": 9,
+      "losses": 0,
+      "n": 234,
+      "supported_after": 28,
+      "supported_before": 28,
+      "target_correct": 78,
+      "tasks": 100,
+      "unsupported_after": 0,
+      "unsupported_before": 63
+    },
+    "resolved": {
+      "after": 142,
+      "before": 103,
+      "blocked": 39,
+      "delta_ci95_by_task": [
+        0.11813104988830976,
+        0.21739130434782608
+      ],
+      "gains": 39,
+      "losses": 0,
+      "n": 234,
+      "supported_after": 74,
+      "supported_before": 74,
+      "target_correct": 234,
+      "tasks": 100,
+      "unsupported_after": 0,
+      "unsupported_before": 18
+    }
+  },
+  "dialogue": {
+    "sgd": {
+      "agreement": 1524,
+      "agreement_fn": 4,
+      "agreement_fp": 0,
+      "lexical_fn": 260,
+      "lexical_fp": 3,
+      "model_fn": 5,
+      "model_fp": 8,
+      "n": 1792,
+      "negative_deferred": 11,
+      "positive_deferred": 257,
+      "positives": 1585
+    },
+    "trajectory": {
+      "all_three_miss": 86,
+      "both_policy_last": 51,
+      "first_write_top3": 41,
+      "last_only_vs_policy": 19,
+      "last_top3": 70,
+      "n": 220,
+      "policy_only_vs_last": 63,
+      "policy_top3": 114
+    }
+  },
+  "external": {
+    "25": {
+      "both": 9,
+      "families": {
+        "alternate": 4,
+        "mutation": 4,
+        "paired": 5
+      },
+      "mutation_only": 16,
+      "paired_only": 14,
+      "union_faults": 39,
+      "union_input_cost": 45,
+      "unique": {
+        "alternate": 26,
+        "mutation": 25,
+        "paired": 23
+      }
+    },
+    "50": {
+      "both": 25,
+      "families": {
+        "alternate": 6,
+        "mutation": 9,
+        "paired": 10
+      },
+      "mutation_only": 22,
+      "paired_only": 12,
+      "union_faults": 59,
+      "union_input_cost": 81,
+      "unique": {
+        "alternate": 45,
+        "mutation": 47,
+        "paired": 37
+      }
+    },
+    "100": {
+      "both": 54,
+      "families": {
+        "alternate": 11,
+        "mutation": 15,
+        "paired": 11
+      },
+      "mutation_only": 13,
+      "paired_only": 10,
+      "union_faults": 77,
+      "union_input_cost": 130,
+      "unique": {
+        "alternate": 63,
+        "mutation": 67,
+        "paired": 64
+      }
+    }
+  },
+  "transport_breakeven": {
+    "bytes_saved": 67.55025,
+    "extra_source_reads": 0.1146250000000002,
+    "min_request_to_read_unit_cost_if_bytes_free": 0.18829568788501055,
+    "requests_saved": 0.6087500000000001
+  }
+}

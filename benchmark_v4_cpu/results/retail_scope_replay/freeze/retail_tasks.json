@@ -1,0 +1,25 @@
+{
+  "all_source": 114,
+  "code_sha256": "cc392d5c276f48139a7aed0684a0b870ca35faf65c0e04d031924cb840bc8997",
+  "ids": [
+    "17",
+    "34",
+    "38",
+    "59",
+    "66",
+    "69",
+    "76",
+    "81",
+    "88",
+    "90",
+    "113"
+  ],
+  "max_followup_per_arm": 1,
+  "previous": 47,
+  "previous_wholly_supported": 11,
+  "primary_locked": 60,
+  "remaining_previously_unused_wholly_supported": 0,
+  "scope": "post_hoc_seen_source_tasks_fresh_interactions_only",
+  "seed": 20261122,
+  "simulator": "Qwen2.5-0.5B-Instruct"
+}

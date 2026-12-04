@@ -1,0 +1,6 @@
+reference_scope,requires_actual_change,agent_disposition,n
+no_reference_write,False,outside_two_supported_operations,4
+no_reference_write,False,unverified_identity,5
+only_outside_adapter,False,unverified_identity,1
+only_outside_adapter,True,outside_two_supported_operations,37
+only_outside_adapter,True,unverified_identity,13

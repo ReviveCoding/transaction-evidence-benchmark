@@ -1,0 +1,5 @@
+split,roots,original_order_ids,full_history_hashes,shared_roots,shared_original_order_ids,shared_full_history_hashes,histories_with_previously_seen_template,all_histories,distinct_templates
+development,2000,4000,4000,0,0,0,0,4000,108
+selection,1000,2000,2000,0,0,0,1997,2000,98
+test_familiar_policy,2000,4000,4000,0,0,0,4000,4000,106
+test_held_out_mechanisms,2000,4000,4000,0,0,0,0,4000,43

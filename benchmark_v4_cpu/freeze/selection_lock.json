@@ -1,0 +1,49 @@
+{
+  "code_hashes": {
+    "Benchmark_v4_Preregistration.json": "e0c92d29c1b05e3397c2acbc759045e576f4ab0b00686f830f5c26adac0336a0",
+    "codec4.py": "1db9f740ad62c0a18636cb1420e1e85d58cdd9b9e0653866eb4a23236c94255f",
+    "evidence_run.py": "8e9257f3009eb656c9fa99621ed4035ee3c2f40566a55ea23879f5c5b918937f",
+    "traces.py": "af79559145700df434f199aa93393b898e774da625de72aa56e8e929e08f32d4"
+  },
+  "fields": {
+    "128": {
+      "exact_positive_coverage_only": 1023,
+      "greedy_witness_pairs_per_byte": 895,
+      "objectively_selected_schema": 1023,
+      "remove_witness_term": 1023,
+      "remove_worst_group_term": 1023,
+      "singleton_information_gain_per_byte": 1023
+    },
+    "32": {
+      "exact_positive_coverage_only": 582,
+      "greedy_witness_pairs_per_byte": 59,
+      "objectively_selected_schema": 59,
+      "remove_witness_term": 582,
+      "remove_worst_group_term": 59,
+      "singleton_information_gain_per_byte": 599
+    },
+    "64": {
+      "exact_positive_coverage_only": 767,
+      "greedy_witness_pairs_per_byte": 63,
+      "objectively_selected_schema": 767,
+      "remove_witness_term": 767,
+      "remove_worst_group_term": 767,
+      "singleton_information_gain_per_byte": 1023
+    }
+  },
+  "references": {
+    "128": {
+      "algorithm": "manual_transaction_bound_record",
+      "structure": "fixed_field_copy"
+    },
+    "32": {
+      "algorithm": "exact_positive_coverage_only",
+      "structure": "fixed_field_copy"
+    },
+    "64": {
+      "algorithm": "exact_positive_coverage_only",
+      "structure": "fixed_field_copy"
+    }
+  },
+  "selection_csv_sha256": "e0ec93c4d6c23f2501ed97261bf5e61e9de1f4c6c99cbbd0a983be8fa764caac"
+}

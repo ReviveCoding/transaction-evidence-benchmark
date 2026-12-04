@@ -1,0 +1,17 @@
+{
+  "conditions": 256000,
+  "explicit_opposite_witness": {
+    "all_current_defer": 93600,
+    "identical_opposite_pairs": 46800
+  },
+  "histories": 4000,
+  "masks": 64,
+  "minimum_additional_sources_per_residual_condition": {
+    "1": 936
+  },
+  "pools": {
+    "all_current_defer": 169319,
+    "residual_from_legacy_fail": 936
+  },
+  "roots": 2000
+}

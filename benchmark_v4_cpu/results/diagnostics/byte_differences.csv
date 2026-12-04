@@ -1,0 +1,5 @@
+cohort,method,reference,mean_byte_delta,ci95_low,ci95_high
+test_familiar_policy,manual_transaction_bound_record,fixed_field_copy,0.2055,0.04,0.369
+test_familiar_policy,objectively_selected_schema,fixed_field_copy,-0.5465,-0.74,-0.3575
+test_held_out_mechanisms,manual_transaction_bound_record,fixed_field_copy,2.048,1.9075,2.1920125
+test_held_out_mechanisms,objectively_selected_schema,fixed_field_copy,1.564,1.4044875,1.7285124999999997

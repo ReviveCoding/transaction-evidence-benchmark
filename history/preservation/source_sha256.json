@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Benchmark_Blind_Human_Review_56.zip",
+    "sha256": "8db961c1610d67134ce199117ccedccdce6fc257a70dc02998cc556c93a25a82",
+    "bytes": 34842
+  },
+  {
+    "name": "Benchmark_Design_Validation_Repair_Pilot.zip",
+    "sha256": "598b19cef697bd571cad36bb6f31e0b8bbffabb094ba915db3443d68f53cacc4",
+    "bytes": 188852
+  },
+  {
+    "name": "Benchmark_Experiment_Evaluation_KO.md",
+    "sha256": "cfd8c0a0e902ef22e2027d97caee63787f6a828eaacc5e22cba56abd0e0fbeed",
+    "bytes": 16822
+  },
+  {
+    "name": "Benchmark_Experiments_Code_Data_Results.zip",
+    "sha256": "3168489bd28e584381d424ec0cc16e0deaba16c8c3e301eaafad76e962a428c4",
+    "bytes": 2053834
+  },
+  {
+    "name": "Benchmark_Verified_Results_126_Episodes_336_Judgments.zip",
+    "sha256": "0339cce7986f4cd2104e4b79f0ddf2e9df52bc67b78cfebfc793f1ef7d3eff79",
+    "bytes": 2314830
+  },
+  {
+    "name": "Benchmark_v2_Evidence_Design_KO.md",
+    "sha256": "5cd3e3b5ba8bc918ba61643e02be6d6ec5fc0e32341d65baa95092dc0350444a",
+    "bytes": 37201
+  },
+  {
+    "name": "Benchmark_v2_Experiment_Report_KO.md",
+    "sha256": "8baee2ddb04294eb224afbe920f3ec0b68ae9ecb013d7f805e9e8ef832bf9b8e",
+    "bytes": 20121
+  },
+  {
+    "name": "Benchmark_v2_Experiment_Results.zip",
+    "sha256": "6c02abd1ec09514052c23b5d9595b782eddc247b9c3f8801ae33d712198c2568",
+    "bytes": 11182876
+  },
+  {
+    "name": "Benchmark_v3_Experimental_Validation_KO.md",
+    "sha256": "5fd444f8072fe9d3e82b22818157405115581c2c50ac65c0b801d36f07f928a3",
+    "bytes": 18972
+  },
+  {
+    "name": "Benchmark_v3_Reproducibility.zip",
+    "sha256": "884b56c1ef117a2b495b0b42431e2d56648f0c577941fb2f0e3166e505689546",
+    "bytes": 15262087
+  }
+]

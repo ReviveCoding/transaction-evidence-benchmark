@@ -1,0 +1,8 @@
+{
+  "roots": 2000,
+  "slow_decode_comparisons": 16992,
+  "witness_masks": {
+    "field_scoped_revocation": 22160,
+    "two_distinct_authorizers": 22016
+  }
+}

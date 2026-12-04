@@ -1,0 +1,9 @@
+{
+  "check_header_false_pass": 0,
+  "check_header_false_reject": 0,
+  "fresh_valid_frames_scored": 128000,
+  "misdelivered_conditions": 46080,
+  "position_only_false_pass": 9850,
+  "position_only_false_reject": 14624,
+  "valid_frame_errors": 0
+}

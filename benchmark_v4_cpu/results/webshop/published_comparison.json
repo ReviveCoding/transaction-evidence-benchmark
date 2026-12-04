@@ -1,0 +1,18 @@
+{
+  "excluded": [
+    "Llama3.3-70B-Turbo_004_webshop_task_004"
+  ],
+  "local_action_candidates_grounded_in_same_messages": true,
+  "manifest_selection_method": "In dataset order, derive one 64-bit sub-seed with Python random.Random(seed).getrandbits(64). Sort candidates by task_id; candidates must have both unified and final JSON. Using random.Random(sub_seed), sample 2 exact-correct tasks, then sample 8 from remaining candidates; sort the resulting 10 task_ids. Exact correctness follows detector/score_steps.py default unified source: reward != 1, integer GT metadata.annotation.critical_error_step, and integer final critical_error.unified_critical_step (falling back to critical_step) equal to GT.",
+  "matched": 9,
+  "published": 10,
+  "published_model_rerun": false,
+  "totals": {
+    "constructed_top3": 3,
+    "first_mutation_top3": 4,
+    "official_top1": 2,
+    "policy_top3": 4,
+    "project_top1": 1,
+    "project_top3": 2
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "archive": "Benchmark_Blind_Human_Review_56.zip",
+    "members": 5,
+    "published_hashes_checked": 0
+  },
+  {
+    "archive": "Benchmark_Design_Validation_Repair_Pilot.zip",
+    "members": 25,
+    "published_hashes_checked": 0
+  },
+  {
+    "archive": "Benchmark_Experiments_Code_Data_Results.zip",
+    "members": 113,
+    "published_hashes_checked": 0
+  },
+  {
+    "archive": "Benchmark_Verified_Results_126_Episodes_336_Judgments.zip",
+    "members": 261,
+    "published_hashes_checked": 0
+  },
+  {
+    "archive": "Benchmark_v2_Experiment_Results.zip",
+    "members": 677,
+    "published_hashes_checked": 676
+  },
+  {
+    "archive": "Benchmark_v2_Experiment_Results.zip!benchmark_v2/external/airline_blind_review.zip",
+    "members": 65,
+    "published_hashes_checked": 0
+  },
+  {
+    "archive": "Benchmark_v2_Experiment_Results.zip!Benchmark_Verified_Results_126_Episodes_336_Judgments.zip",
+    "members": 261,
+    "published_hashes_checked": 0
+  },
+  {
+    "archive": "Benchmark_v3_Reproducibility.zip",
+    "members": 763,
+    "published_hashes_checked": 762
+  },
+  {
+    "archive": "Benchmark_v3_Reproducibility.zip!baselines/Benchmark_Verified_Results_126_Episodes_336_Judgments.zip",
+    "members": 261,
+    "published_hashes_checked": 0
+  },
+  {
+    "archive": "Benchmark_v3_Reproducibility.zip!baselines/Benchmark_v2_Experiment_Results.zip",
+    "members": 677,
+    "published_hashes_checked": 676
+  },
+  {
+    "archive": "Benchmark_v3_Reproducibility.zip!baselines/Benchmark_v2_Experiment_Results.zip!benchmark_v2/external/airline_blind_review.zip",
+    "members": 65,
+    "published_hashes_checked": 0
+  },
+  {
+    "archive": "Benchmark_v3_Reproducibility.zip!baselines/Benchmark_v2_Experiment_Results.zip!Benchmark_Verified_Results_126_Episodes_336_Judgments.zip",
+    "members": 261,
+    "published_hashes_checked": 0
+  }
+]

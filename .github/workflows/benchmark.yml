@@ -1,0 +1,65 @@
+name: Benchmark CI and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v[0-9]*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify evidence and replay the CPU benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: benchmark_v4_cpu/requirements.txt
+      - name: Install the pinned CPU replay dependencies
+        run: python -m pip install --constraint benchmark_v4_cpu/requirements.txt numpy pandas
+      - name: Check the frozen files and saved results
+        run: |
+          sha256sum --check --strict --quiet SHA256SUMS
+          python history/analysis/verify_originals.py
+          python -m compileall -q benchmark_v4_cpu scripts
+          python -m unittest discover -s tests
+          python benchmark_v4_cpu/reproduce.py verify
+      - name: Match the paired estimates and subgroup rates from the prediction exports
+        run: |
+          evidence=benchmark_v4_cpu/results/evidence
+          output="$RUNNER_TEMP/paired-reports"
+          python benchmark_v4_cpu/compare_exports.py "$evidence" benchmark_v4_cpu/freeze/selection_lock.json "$output"
+          cmp "$evidence/paired_comparisons.csv" "$output/paired_comparisons.csv"
+          cmp "$evidence/slices.csv" "$output/slices.csv"
+      - name: Regenerate the core and compare it with the locked outputs
+        run: |
+          python benchmark_v4_cpu/reproduce.py core --output "$RUNNER_TEMP/benchmark-replay"
+          python scripts/compare_core.py "$RUNNER_TEMP/benchmark-replay"
+
+  release:
+    name: Publish the verified benchmark package
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build and verify the release archive
+        run: bash scripts/package_release.sh "$GITHUB_REF_NAME" "$RUNNER_TEMP/release"
+      - name: Publish the ZIP and checksum to the tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish_release.sh "$GITHUB_REF_NAME" "$RUNNER_TEMP/release"

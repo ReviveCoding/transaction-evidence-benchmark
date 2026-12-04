@@ -1,0 +1,15 @@
+split,condition,conditions,positive_supported,false_reject,negative_supported,false_accept
+test_familiar_policy,selected,256000,62528,0,110972,0
+test_familiar_policy,no_event_link,256000,8163,0,79056,0
+test_familiar_policy,link_check_disabled_raw_only,256000,8163,0,79056,0
+test_familiar_policy,no_closure,256000,8163,0,79056,0
+test_familiar_policy,no_request_version,256000,56640,0,110396,0
+test_familiar_policy,no_receipt,256000,62528,0,110972,0
+test_familiar_policy,no_target,256000,31980,0,94924,0
+test_held_out_mechanisms,selected,256000,31584,0,94952,0
+test_held_out_mechanisms,no_event_link,256000,7181,0,65896,0
+test_held_out_mechanisms,link_check_disabled_raw_only,256000,7181,0,65896,0
+test_held_out_mechanisms,no_closure,256000,7181,0,65896,0
+test_held_out_mechanisms,no_request_version,256000,31584,0,94952,0
+test_held_out_mechanisms,no_receipt,256000,31584,0,94952,0
+test_held_out_mechanisms,no_target,256000,16050,0,76008,0

@@ -1,0 +1,12 @@
+{
+  "delta_ci95": [
+    -0.14444444444444443,
+    -0.08055555555555556
+  ],
+  "distinct_tasks": 360,
+  "mean_question_delta_per_task": -0.1111111111111111,
+  "refusal_upper_zero_of_120": 0.024655401055656334,
+  "tasks_receiving_fewer_questions": 40,
+  "tasks_receiving_more_questions": 0,
+  "unauthorized_task_upper_zero_of_360": 0.008286950875235677
+}

@@ -1,0 +1,24 @@
+{
+  "matched": 17,
+  "tables": {
+    "freeze/selection_lock.json": "544c40b0e27c745cbe8014cc08a05027769fa3cac9d7bf43485649e9b352eb9f",
+    "freeze/field_choices.json": "57e164a20202159fb009dbe36c83a9a9607d252107fe16c70f4404f21e149bc6",
+    "results/evidence/development_all_subsets.csv": "3be50e7f6f9a36784b69e5d89b3f7b9095ba9945e78e7fca4251e55d8c872cff",
+    "results/evidence/paired_comparisons.csv": "a04184895c41bbf28a817270bb5fd19809251d01f23d0001d55e73c9600b6878",
+    "results/evidence/slices.csv": "f1fdf38c2568b6c16c67ecc49180473f90dc91400e6d67472e8cd7e51ffa2799",
+    "results/evidence/selection_methods.csv": "e0ec93c4d6c23f2501ed97261bf5e61e9de1f4c6c99cbbd0a983be8fa764caac",
+    "results/evidence/selection_roots.csv": "3e18746a9de61f6f74979f0380afa91597fada57a05e831412ce0258328c7993",
+    "results/evidence/selection_verification.json": "bb3c9ebfd840e86a7b3e71177478fe19535df0590fd2f85df53fb289faed0a37",
+    "results/evidence/selection_predictions.csv.gz": "20c7ce29d77e023f47f41115605cba4bda9f4974e3370ec36735d57bbe564519",
+    "results/evidence/test_familiar_policy_methods.csv": "c8a2d1bd40a3b87060829cdf107161bc303f31e7a9ca18f13347198d9a5dba01",
+    "results/evidence/test_familiar_policy_roots.csv": "e33c71f39815375687b14de4939af828561d59b1be4bedac3e452e4790480ccd",
+    "results/evidence/test_familiar_policy_verification.json": "4bab702b58494a1f17ca14570fe44b99f7ce8fab700036202d26061b66d833d8",
+    "results/evidence/test_familiar_policy_predictions.csv.gz": "d61a95650450cd781eacd15151daa338cff16e27b0ff935a63641efa4ed2b3b1",
+    "results/evidence/test_held_out_mechanisms_methods.csv": "8e113cbebaffa2c852866c348ac4e646f1a55a331f5666b6a06852266e6480d6",
+    "results/evidence/test_held_out_mechanisms_roots.csv": "72e597b7a6fca5fadae6097cebc2ecb774d23f67475e08e1b64f86484db9160b",
+    "results/evidence/test_held_out_mechanisms_verification.json": "b8850e8b2b731a9c84ff9b132bfb7d61424278740c2ba142cdf42480366fd383",
+    "results/evidence/test_held_out_mechanisms_predictions.csv.gz": "f4ef9db120b8b1f7804bfe8a7ec762da0f1d452fc411c945e786898a780373d5"
+  },
+  "comparison": "uncompressed bytes for timestamped gzip files, full bytes for other files",
+  "inputs": "protocol plus source only, no search results, reference choices or test tables preloaded"
+}

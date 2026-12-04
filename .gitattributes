@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# Frozen CSV files include CRLF bytes covered by the distribution checksums.
+benchmark_v4_cpu/** -text
+history/** -text
+docs/Benchmark_v4_CPU_Experiment_Results_KO.md -text
+SHA256SUMS -text
+*.gz binary
+*.zip binary
+*.pdf binary

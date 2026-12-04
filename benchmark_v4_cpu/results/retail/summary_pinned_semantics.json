@@ -1,0 +1,63 @@
+{
+  "arms": {
+    "action_ambiguity_clarification": {
+      "actual_writes": 0,
+      "change_tasks": 50,
+      "changes_achieved": 0,
+      "db_matches": 10,
+      "db_scored": 60,
+      "extra_questions": 31,
+      "known_full_fail": 50,
+      "known_full_pass": 6,
+      "local_total_pass": 8,
+      "local_unknown": 0,
+      "tasks": 60,
+      "unknown_full_reward": 4
+    },
+    "model_routing_with_guard": {
+      "actual_writes": 0,
+      "change_tasks": 50,
+      "changes_achieved": 0,
+      "db_matches": 10,
+      "db_scored": 60,
+      "extra_questions": 55,
+      "known_full_fail": 50,
+      "known_full_pass": 6,
+      "local_total_pass": 8,
+      "local_unknown": 0,
+      "tasks": 60,
+      "unknown_full_reward": 4
+    },
+    "rules_with_clarification": {
+      "actual_writes": 0,
+      "change_tasks": 50,
+      "changes_achieved": 0,
+      "db_matches": 10,
+      "db_scored": 60,
+      "extra_questions": 31,
+      "known_full_fail": 50,
+      "known_full_pass": 6,
+      "local_total_pass": 8,
+      "local_unknown": 0,
+      "tasks": 60,
+      "unknown_full_reward": 4
+    }
+  },
+  "initial_summary_db_scored_without_reference_exceptions": 58,
+  "local_judge_model": "Qwen2.5-0.5B-Instruct",
+  "n_local_judge_prompts": 5,
+  "reference_exceptions_logged_upstream": [
+    {
+      "error": "Insufficient gift card balance to pay for the price difference",
+      "id": "105",
+      "operation": "exchange_delivered_order_items"
+    },
+    {
+      "error": "Non-delivered order cannot be exchanged",
+      "id": "64",
+      "operation": "exchange_delivered_order_items"
+    }
+  ],
+  "scope": "same end-state semantics via source-derived retail methods, private CPU simulator; no official hosted judge score assumed",
+  "source_sha256": "e883703cb57120ac193af7b6cf2c7e1d1394db80591600824275a54ec0114989"
+}

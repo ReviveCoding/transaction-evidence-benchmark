@@ -1,0 +1,22 @@
+{
+  "Benchmark_v2_Experiment_Results.zip!Benchmark_Verified_Results_126_Episodes_336_Judgments.zip": {
+    "sha256": "0339cce7986f4cd2104e4b79f0ddf2e9df52bc67b78cfebfc793f1ef7d3eff79",
+    "standalone": "Benchmark_Verified_Results_126_Episodes_336_Judgments.zip"
+  },
+  "Benchmark_v2_Experiment_Results.zip!benchmark_v2/REPORT_KO.md": {
+    "sha256": "8baee2ddb04294eb224afbe920f3ec0b68ae9ecb013d7f805e9e8ef832bf9b8e",
+    "standalone": "Benchmark_v2_Experiment_Report_KO.md"
+  },
+  "Benchmark_v3_Reproducibility.zip!Benchmark_v3_Experimental_Validation_KO.md": {
+    "sha256": "5fd444f8072fe9d3e82b22818157405115581c2c50ac65c0b801d36f07f928a3",
+    "standalone": "Benchmark_v3_Experimental_Validation_KO.md"
+  },
+  "Benchmark_v3_Reproducibility.zip!baselines/Benchmark_Verified_Results_126_Episodes_336_Judgments.zip": {
+    "sha256": "0339cce7986f4cd2104e4b79f0ddf2e9df52bc67b78cfebfc793f1ef7d3eff79",
+    "standalone": "Benchmark_Verified_Results_126_Episodes_336_Judgments.zip"
+  },
+  "Benchmark_v3_Reproducibility.zip!baselines/Benchmark_v2_Experiment_Results.zip": {
+    "sha256": "6c02abd1ec09514052c23b5d9595b782eddc247b9c3f8801ae33d712198c2568",
+    "standalone": "Benchmark_v2_Experiment_Results.zip"
+  }
+}

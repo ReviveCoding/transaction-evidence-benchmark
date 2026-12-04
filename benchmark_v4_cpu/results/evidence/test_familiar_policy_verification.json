@@ -1,0 +1,10 @@
+{
+  "roots": 2000,
+  "slow_decode_comparisons": 16848,
+  "witness_masks": {
+    "SI": 11072,
+    "SW": 11792,
+    "VI": 12000,
+    "VW": 11600
+  }
+}

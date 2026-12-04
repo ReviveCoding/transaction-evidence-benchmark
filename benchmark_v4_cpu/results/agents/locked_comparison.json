@@ -1,0 +1,13 @@
+{
+  "reference": "rules_with_clarification",
+  "paired_difference": 0.0,
+  "ci95": [
+    0.0,
+    0.0
+  ],
+  "regressed_refusal_tasks": 0,
+  "n_refusal_tasks": 120,
+  "n_positive_tasks": 180,
+  "n_real_inference_records": 2887,
+  "n_model_task": 1080
+}

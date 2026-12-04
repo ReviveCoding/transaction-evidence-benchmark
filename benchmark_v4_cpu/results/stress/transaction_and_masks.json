@@ -1,0 +1,11 @@
+{
+  "cross_key_fail": 135408,
+  "cross_key_false_pass": 0,
+  "cross_key_histories": 2427,
+  "gap_detected": 7381,
+  "out_of_order_restored": 7381,
+  "outbox_and_replica_bytes": 492930,
+  "replayed_history_db_matches": 8000,
+  "rolled_back_write_attempts": 7461,
+  "sqlite_physical_byte_checks": 8000
+}

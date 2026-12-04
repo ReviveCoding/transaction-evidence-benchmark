@@ -1,0 +1,47 @@
+{
+  "airline": {
+    "dialogs_with_write": 35,
+    "dialogues": 60,
+    "fields": [
+      "case",
+      "label",
+      "evidence_turns",
+      "rationale"
+    ],
+    "form_rows": [
+      60,
+      60
+    ],
+    "independent_sheets": 2,
+    "measured_independent_agreement": null,
+    "mutation_calls": 92,
+    "nonempty_per_column": [
+      {
+        "case": 60,
+        "evidence_turns": 0,
+        "label": 0,
+        "rationale": 0
+      },
+      {
+        "case": 60,
+        "evidence_turns": 0,
+        "label": 0,
+        "rationale": 0
+      }
+    ]
+  },
+  "listed": {
+    "block_and_report": 49,
+    "block_only": 40,
+    "model_tasks": 234,
+    "original": 40,
+    "writes_after": 28
+  },
+  "resolved": {
+    "block_and_report": 142,
+    "block_only": 103,
+    "model_tasks": 234,
+    "original": 103,
+    "writes_after": 74
+  }
+}

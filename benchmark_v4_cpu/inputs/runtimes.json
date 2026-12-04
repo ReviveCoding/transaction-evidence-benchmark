@@ -1,0 +1,20 @@
+{
+  "agents": {
+    "release": "b12590",
+    "binary_archive": "https://github.com/ggml-org/llama.cpp/releases/download/b12590/llama-b12590-bin-ubuntu-x64.tar.gz",
+    "sha256": "1d3496a307edd845e206e7265c132f4229a9fdcd2113da677819b18bebf5abbd",
+    "llama_commit_short": "34ff2e047",
+    "proposal_mode": "ngram-simple: lookup 4, maximum 32, greedy model verification",
+    "temperature": 0,
+    "max_tokens_per_call": 180,
+    "max_calls_per_episode": 18
+  },
+  "judges": {
+    "release": "b7400",
+    "binary_archive": "https://github.com/ggml-org/llama.cpp/releases/download/b7400/llama-b7400-bin-ubuntu-x64.tar.gz",
+    "sha256": "1d9db19b6002dd1a86c71730f147b98e7810ab4ecfe874a6ada408dcf6e88801",
+    "llama_commit_short": "0759b09c9",
+    "temperature": 0,
+    "max_tokens_per_call": 1
+  }
+}

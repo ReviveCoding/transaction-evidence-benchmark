@@ -1,0 +1,46 @@
+{
+  "bounds": {
+    "confirmation_choices_each": 32,
+    "events": 8,
+    "mask_patterns": 64,
+    "orders": 2,
+    "principals": 2,
+    "versions": 2
+  },
+  "by_policy": [
+    {
+      "negative": 962,
+      "policy": "field_scoped_revocation",
+      "positive": 62,
+      "version": 1
+    },
+    {
+      "negative": 992,
+      "policy": "field_scoped_revocation",
+      "positive": 32,
+      "version": 2
+    },
+    {
+      "negative": 1022,
+      "policy": "two_distinct_authorizers",
+      "positive": 2,
+      "version": 1
+    },
+    {
+      "negative": 1024,
+      "policy": "two_distinct_authorizers",
+      "positive": 0,
+      "version": 2
+    }
+  ],
+  "counterexamples": [],
+  "tallies": {
+    "deferral_in_mixed": 11600,
+    "false_automatic": 0,
+    "finite_domain_identifiable_deferred": 122864,
+    "histories": 4096,
+    "mixed_histories_masks": 11600,
+    "mixed_observations": 1728
+  },
+  "tested_subgrammar": "two confirmations, a lost attempt followed by a commit and one replay, applied report"
+}

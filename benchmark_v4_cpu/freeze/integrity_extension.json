@@ -1,0 +1,10 @@
+{
+  "code_sha256": "0696e5cb6c7a7758a3809c297d42088f2e1e2df5c65f37f604ac17d600490f9e",
+  "comparison": "correct frame versus a valid opposite-history donor frame addressed to a different slot, on raw-identical observations",
+  "first_index": 65000000,
+  "n": 1000,
+  "no_parameter_selection": true,
+  "schema": 767,
+  "source_namespace": "v4_routing_check",
+  "status": "supplementary"
+}

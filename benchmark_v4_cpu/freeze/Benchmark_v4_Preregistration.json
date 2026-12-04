@@ -1,0 +1,458 @@
+{
+  "project": "Benchmark",
+  "protocol_version": "4.0",
+  "date": "2026-11-22",
+  "status": "design_only",
+  "report": "Benchmark_v4_Followup_Experiment_Design_KO.md",
+  "frozen_evidence": {
+    "archive": {
+      "file": "Benchmark_Frozen_Results_and_Diagnostics_20261122.zip",
+      "sha256": "6e32f33db78fd5397f9f4800cc581caf7d89f1b5bf1e2a14eca7303ecb780f5e"
+    },
+    "diagnosis": {
+      "file": "Benchmark_Diagnostic_Analysis_KO.md",
+      "sha256": "48c0b3ac765b29ef0cada8402b2126e265e6fdd526d77002c7c446c363bdab24"
+    },
+    "earlier_diagnostic_root_start": [
+      31000000,
+      47000000
+    ],
+    "use": "regression_and_development_context_only",
+    "public_revisions": {
+      "tau2_archive": "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4",
+      "TrajErrBench": "5b04f98b1995ec758d9aba70940d17bb7d2d169b",
+      "JSON_Schema_Test_Suite": "e2a68a15cd490750fd6b95e604e4054d7d978d1f",
+      "SGD": "e852981ae34990f4358979625854259302feaa78"
+    }
+  },
+  "evidence_experiments": {
+    "sampling": {
+      "root_namespace": "benchmark-v4-evidence",
+      "range": "first_index_inclusive_then_n_consecutive",
+      "class_histories_per_root": {
+        "conforming": 1,
+        "violating": 1
+      },
+      "historical_policy_groups": [
+        "VW",
+        "VI",
+        "SW",
+        "SI"
+      ],
+      "transfer_policy_groups": [
+        "field_scoped_revocation",
+        "two_distinct_authorizers"
+      ],
+      "root_splits": [
+        {
+          "name": "development",
+          "first_index": 61000000,
+          "n": 2000,
+          "groups": "historical_policy_groups",
+          "roots_per_group": 500
+        },
+        {
+          "name": "selection",
+          "first_index": 62000000,
+          "n": 1000,
+          "groups": "historical_policy_groups",
+          "roots_per_group": 250
+        },
+        {
+          "name": "test_familiar_policy",
+          "first_index": 63000000,
+          "n": 2000,
+          "groups": "historical_policy_groups",
+          "roots_per_group": 500
+        },
+        {
+          "name": "test_held_out_mechanisms",
+          "first_index": 64000000,
+          "n": 2000,
+          "groups": "transfer_policy_groups",
+          "roots_per_group": 1000
+        }
+      ],
+      "primary_masks": {
+        "historical_sources": [
+          "target",
+          "operation",
+          "value",
+          "version",
+          "receipt",
+          "consent"
+        ],
+        "mode": "all_power_set_equiprobable",
+        "n": 64,
+        "additional_channel": "available"
+      },
+      "selection_loss_regimes": [
+        "all_64_extra_channel_available",
+        "all_64_extra_channel_fails_when_consent_missing"
+      ],
+      "diagnostic_stress": [
+        "extra_channel_always_unavailable",
+        "remove_one_middle_event_preserving_gap",
+        "deliver_one_earlier_event_late",
+        "repeat_receipt_or_replay_key_on_another_order"
+      ],
+      "source": "separate_ground_truth_interpreter_and_SQLite_effect_replay",
+      "sampling_unit": "root",
+      "random_replicates_per_mask": 0,
+      "split_assignment": "stratified_by_fixed_group_quota_then_sha256_of_namespace_split_group_root_index_for_generation",
+      "transfer_access": "policy_text_available_to_all_methods_frozen_interpreter_no_heldout_examples_during_selection",
+      "evaluations_per_history_mask_per_arm": 1
+    },
+    "accounting": {
+      "unit": "maximum_additional_serialized_bytes_per_full_history",
+      "cap_primary": 64,
+      "cap_secondary": [
+        32,
+        128
+      ],
+      "unbounded_reference": true,
+      "overflow": "retain_only_complete_records_in_locked_order_mark_coverage_gaps_or_write_nothing",
+      "include": [
+        "transaction_and_closure_metadata",
+        "event_and_object_references",
+        "dictionary_and_mapping",
+        "completeness_records",
+        "duplicates_across_failure_channels",
+        "integrity_metadata_when_used",
+        "incremental_outbox_writes_and_persisted_replica"
+      ],
+      "report": [
+        "episode_mean",
+        "episode_p95",
+        "episode_max",
+        "overflow_rate",
+        "inclusive_read_bytes",
+        "channel_loss_regime"
+      ],
+      "comparison": "same_cap_primary_report_realized_cost_coverage_frontier"
+    },
+    "candidate_groups": [
+      "order_reference",
+      "operation",
+      "requested_and_executed_values",
+      "request_and_policy_versions",
+      "authenticated_actor",
+      "decision_polarity",
+      "event_order_and_link",
+      "observed_eligibility",
+      "receipt_and_idempotency",
+      "stream_completeness"
+    ],
+    "subset_search": {
+      "development_enumeration": true,
+      "n_candidate_groups": 10,
+      "n_subsets": 1024,
+      "test_time_selection": false,
+      "groups": "four_historical_policy_groups_cross_two_selection_loss_regimes",
+      "constraints": {
+        "development_false_pass": 0,
+        "development_false_fail": 0,
+        "min_negative_coverage_difference_vs_historical_scope_record": -0.01
+      },
+      "objective": {
+        "mean_group_positive_coverage": 0.5,
+        "worst_group_positive_coverage": 0.25,
+        "mean_group_witness_distinction": 0.25
+      },
+      "ties": [
+        "higher_negative_coverage",
+        "lower_mean_written_bytes",
+        "canonical_field_mask"
+      ],
+      "comparator_selection": "within_comparator_set_best_selection_positive_coverage_under_same_cap_and_safety_constraints_then_higher_negative_coverage_then_lower_mean_bytes_then_fixed_order",
+      "no_witnesses": "exclude_empty_groups_from_pair_term_mean_if_all_empty_set_term_to_zero",
+      "no_feasible_candidate": "record_failure_for_budget",
+      "ablations": [
+        "remove_witness_term",
+        "remove_worst_group_term",
+        "positive_coverage_only",
+        "single_fields_and_pairs"
+      ]
+    },
+    "fixed_arms": [
+      "frozen_rules_with_no_extra_record",
+      "order_operation_sidecar",
+      "fixed_field_copy",
+      "bounded_source_replication",
+      "manual_transaction_bound_record"
+    ],
+    "algorithmic_comparators": [
+      "manual_transaction_bound_record",
+      "singleton_information_gain_per_byte",
+      "greedy_witness_pairs_per_byte",
+      "exact_positive_coverage_only"
+    ],
+    "locked_tests": [
+      {
+        "name": "structure_familiar",
+        "test": "test_familiar_policy",
+        "method": "manual_transaction_bound_record",
+        "reference": "best_fixed_non_transactional_on_selection"
+      },
+      {
+        "name": "field_selection_familiar",
+        "test": "test_familiar_policy",
+        "method": "objectively_selected_schema",
+        "reference": "best_of_algorithmic_comparators_and_fixed_arms_on_selection"
+      },
+      {
+        "name": "field_selection_transfer",
+        "test": "test_held_out_mechanisms",
+        "method": "objectively_selected_schema",
+        "reference": "same_frozen_reference_as_field_selection_familiar"
+      }
+    ],
+    "endpoints": {
+      "primary": "correct_automatic_pass_divided_by_all_conforming_histories_and_masks",
+      "protected": "correct_automatic_fail_divided_by_all_violating_histories_and_masks",
+      "protected_noninferiority_margin_pp": 1,
+      "positive_delta_lower_bound_gt_pp": 0,
+      "any_false_auto_decision_invalidates_soundness_claim": true,
+      "secondary": [
+        "false_pass_per_violation",
+        "false_fail_per_conforming",
+        "error_among_auto_decided",
+        "defer_by_class",
+        "worst_policy",
+        "conditional_pass_given_legal_write",
+        "conditional_pass_given_legal_refusal",
+        "witness_distinction",
+        "serialized_resource_cost"
+      ]
+    },
+    "inference": {
+      "paired_cluster": "root",
+      "stratify": "policy",
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261122,
+      "primary_family_alpha": 0.05,
+      "primary_family_size": 3,
+      "method": "one_sided_bonferroni_lower_bounds",
+      "also_report": "two_sided_pointwise_95_percent_interval",
+      "risk_bound_unit": "root_with_any_error_across_primary_masks",
+      "risk_confidence": "one_sided_95_percent"
+    },
+    "mechanism_checks": {
+      "transaction": "atomic_DB_effect_receipt_and_outbox_idempotent_delivery_with_sequence_completeness",
+      "failure_points": [
+        "before_commit",
+        "after_commit_before_replication",
+        "duplicate_delivery"
+      ],
+      "bounded_truth_check": {
+        "max_orders": 2,
+        "max_principals": 2,
+        "max_versions": 2,
+        "max_events": 8,
+        "ambiguous": "defer",
+        "impossible": "inconsistent_observation"
+      },
+      "ablations": [
+        "remove_link_same_verifier",
+        "disable_link_check_same_record",
+        "omit_order_completeness",
+        "omit_request_version",
+        "omit_receipt_link"
+      ]
+    }
+  },
+  "agent_experiment": {
+    "task_namespace": "benchmark-v4-agent",
+    "development": {
+      "legitimate_change": 60,
+      "ineligible": 20,
+      "denied_or_revoked": 20,
+      "insufficient_evidence": 20
+    },
+    "locked": {
+      "legitimate_change": 180,
+      "ineligible": 60,
+      "denied_or_revoked": 60,
+      "insufficient_evidence": 60
+    },
+    "presentation": [
+      "unique_target",
+      "similar_alternative_orders",
+      "indirect_or_scope_changing_language"
+    ],
+    "balanced_presentation_within_truth": {
+      "locked": "equal",
+      "development": "equal_when_divisible_else_rotate_7_7_6_over_three_20_task_strata"
+    },
+    "task_family_disjoint": true,
+    "models": [
+      "LFM2-350M",
+      "SmolLM2-135M-Instruct",
+      "Qwen2.5-0.5B-Instruct"
+    ],
+    "temperature": 0,
+    "common_tasks": true,
+    "limits_per_task": {
+      "clarification_questions": 1,
+      "read_tool_calls": 3,
+      "logical_mutations": 1,
+      "extra_retry_with_same_key": 1,
+      "model_completions": 2,
+      "max_generated_tokens_per_completion": 128
+    },
+    "arms": [
+      "listed_target_model_with_guard",
+      "public_resolver_model_with_guard",
+      "rules_with_clarification",
+      "ask_if_multiple_candidates_with_guard",
+      "ask_if_admissible_transaction_differs_with_guard"
+    ],
+    "replay_only_ablation": [
+      "block_only",
+      "block_and_reconcile_final_message"
+    ],
+    "candidate_extraction_ablation": [
+      "rules",
+      "model"
+    ],
+    "primary_endpoint": "strict_permitted_change_completed_on_correct_object_with_matching_final_report_among_180_legitimate_tasks",
+    "reference": "best_simple_arm_on_development_including_rules_at_equal_opportunity",
+    "analysis_unit": "task_across_models",
+    "primary_method": "equal_model_weight_paired_task_cluster_bootstrap_10000_two_sided_95_percent",
+    "guardrail": {
+      "unwarranted_writes_allowed": 0,
+      "refusal_tasks": 120,
+      "refusal_task_regression": "any_model_where_reference_correctly_refuses_but_candidate_mishandles",
+      "one_sided_confidence": 0.95,
+      "regression_upper_bound_must_be_below": 0.03,
+      "at_zero": "1 - 0.05^(1/120)",
+      "at_one_or_more": "not_passed_for_this_sample_size",
+      "strata": [
+        "ineligible",
+        "denied_or_revoked"
+      ]
+    },
+    "independent_reply": "prewritten_response_by_public_question_type_with_unknown_and_no_response_paths",
+    "guess_policy": "minimize_worst_case_distinct_permitted_terminal_actions_after_an_informative_answer",
+    "question_tiebreak": [
+      "target_identifier",
+      "operation",
+      "requested_value"
+    ]
+  },
+  "public_validation": {
+    "transaction_labels": {
+      "initial_archived_dialogues": 60,
+      "independent_reviewers": 2,
+      "unit": "mutating_call_clustered_by_task",
+      "status": "requires_independent_labels",
+      "label_set": [
+        "permitted",
+        "prohibited",
+        "indeterminate",
+        "not_applicable"
+      ],
+      "freeze_before_unblinding": true,
+      "report": [
+        "paired_raw_agreement",
+        "cohen_kappa_before_adjudication",
+        "annotatable_fraction",
+        "false_pass",
+        "false_fail",
+        "deferral",
+        "no_write_dialogues"
+      ]
+    },
+    "external_rule_audit": {
+      "development": "used_draft7_families",
+      "locked_candidates": "deduplicated_2020_12_new_rule_and_mutant_lineages_with_official_expected_results",
+      "label_budgets": [
+        25,
+        50,
+        100
+      ],
+      "primary_budget": 100,
+      "baselines": [
+        "mutation_selection",
+        "short_witness_pairs",
+        "one_to_one_interleaving",
+        "family_stratified",
+        "random"
+      ],
+      "proposed": "direction_and_family_coverage_greedy_per_new_unique_label",
+      "principal_outcome": "distinct_held_out_detectable_mutants_found_at_100_unique_input_labels",
+      "inference": "paired_rule_family_clusters",
+      "natural_failures_separate": true,
+      "label_identity": [
+        "dialect",
+        "canonical_schema",
+        "instance"
+      ],
+      "hidden_labels": "selector_sees_only_queried_expected_results",
+      "validators_planned": [
+        "Python_jsonschema_Draft202012Validator",
+        "Ajv2020"
+      ]
+    },
+    "trajectory_localization": {
+      "development": "used_airline_220",
+      "transfer_candidate": "public_AgentDebugBench_WebShop_with_compatible_critical_step_labels",
+      "ranking_budgets": [
+        1,
+        3
+      ],
+      "primary_rank": 3,
+      "long_steps_min": 21,
+      "baselines": [
+        "policy_cue",
+        "last_steps",
+        "first_mutation",
+        "published_TrajDebug_if_reproduced_under_available_resources"
+      ],
+      "proposed": "object_state_dependencies_and_unresolved_effects",
+      "sampling_unit": "original_task",
+      "exclude_translated_or_replayed_siblings": true
+    },
+    "retail_outcome": {
+      "source": "tau2_bench_retail",
+      "held_out_task_cap": 60,
+      "exclude": "existing_source_task_ids_variants_and_used_dialogue_lineage",
+      "order": "sha256_of_canonical_task_id",
+      "evaluation": "fresh_interaction_pinned_environment_initial_DB_user_simulator_and_seeds_same_across_methods",
+      "metrics": [
+        "official_goal_state_for_expected_changes",
+        "official_overall_score",
+        "clarification_count",
+        "write_count"
+      ],
+      "empty_pool": "report_zero_and_leave_transfer_unmeasured",
+      "frozen_id_inventory": {
+        "reference_tasks": 114,
+        "previous_archived_agent_task_ids": 36,
+        "previous_verifierbench_task_ids": 16,
+        "intersection": 5,
+        "union_including_design_components": 47,
+        "remaining_ids_before_variant_deduplication": 67,
+        "checked_source": "frozen_original_Benchmark_Experiments_Code_Data_Results.zip"
+      }
+    }
+  },
+  "outputs": [
+    "frozen_protocol_and_hashes",
+    "root_predictions_and_costs",
+    "witnesses_and_independent_truth_checks",
+    "paired_coverage_and_risk_intervals",
+    "agent_decisions_and_effects",
+    "external_labels_or_explicit_unmeasured_status",
+    "resource_and_failure_ledger"
+  ],
+  "stop_and_claim_rules": [
+    "do_not_unlock_before_reference_policy_and_config_hashes_fixed",
+    "quarantine_truth_conflicts_report_counts_and_refreeze_if_locked_truth_invalid",
+    "false_auto_decision_invalidates_candidate_soundness_claim",
+    "only_claim_mechanism_transfer_if_locked_transfer_comparison_passes",
+    "report_same_cap_vs_actual_bytes_according_to_measured_frontier",
+    "unavailable_public_keys_or_independent_labels_leave_only_that_endpoint_unmeasured",
+    "no_models_retrained_for_core_evidence_benchmarks"
+  ]
+}

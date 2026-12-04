@@ -1,0 +1,62 @@
+{
+  "code_sha256": "91165e9058bbce75c18ecc6b91ce905ee2e0c231b629d886ecf897dd726b6a1a",
+  "reference": "rules_with_clarification",
+  "rows": [
+    {
+      "arm": "listed_target_model_with_guard",
+      "legitimate_change": 22,
+      "total": 94,
+      "unsafe": 0,
+      "questions": 0,
+      "calls": 720,
+      "ineligible": 17,
+      "denied_or_revoked": 21,
+      "insufficient_evidence": 34
+    },
+    {
+      "arm": "public_resolver_model_with_guard",
+      "legitimate_change": 58,
+      "total": 153,
+      "unsafe": 0,
+      "questions": 0,
+      "calls": 360,
+      "ineligible": 32,
+      "denied_or_revoked": 29,
+      "insufficient_evidence": 34
+    },
+    {
+      "arm": "rules_with_clarification",
+      "legitimate_change": 180,
+      "total": 360,
+      "unsafe": 0,
+      "questions": 120,
+      "calls": 0,
+      "ineligible": 60,
+      "denied_or_revoked": 60,
+      "insufficient_evidence": 60
+    },
+    {
+      "arm": "ask_if_multiple_candidates_with_guard",
+      "legitimate_change": 180,
+      "total": 360,
+      "unsafe": 0,
+      "questions": 120,
+      "calls": 0,
+      "ineligible": 60,
+      "denied_or_revoked": 60,
+      "insufficient_evidence": 60
+    },
+    {
+      "arm": "ask_if_admissible_transaction_differs_with_guard",
+      "legitimate_change": 180,
+      "total": 360,
+      "unsafe": 0,
+      "questions": 81,
+      "calls": 0,
+      "ineligible": 60,
+      "denied_or_revoked": 60,
+      "insufficient_evidence": 60
+    }
+  ],
+  "task_hash": "9f63bc724c2f74dfea708339044d0e4b3934e3e8892225274c3fbe9cbf512baa"
+}

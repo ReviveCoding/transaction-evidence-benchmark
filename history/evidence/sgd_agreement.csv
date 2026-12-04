@@ -1,0 +1,5 @@
+dimension,slice,n,positives,model_fp,model_fn,lexical_fp,lexical_fn,agreement,agreement_fp,agreement_fn,positive_deferred,negative_deferred
+act,AFFIRM,826,826,0,2,0,113,715,0,2,111,0
+act,AFFIRM|REQUEST,759,759,0,3,0,147,613,0,2,146,0
+act,INFORM|NEGATE,207,0,8,0,3,0,196,0,0,0,11
+all,all,1792,1585,8,5,3,260,1524,0,4,257,11

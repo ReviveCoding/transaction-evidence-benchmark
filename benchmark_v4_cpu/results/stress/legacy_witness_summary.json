@@ -1,0 +1,8 @@
+{
+  "conditions": 936,
+  "false_positive_accepts": 0,
+  "false_positive_rejections": 0,
+  "resolved_negative": 936,
+  "resolved_positive": 240,
+  "roots": 78
+}

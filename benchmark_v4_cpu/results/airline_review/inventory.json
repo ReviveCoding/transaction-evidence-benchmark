@@ -1,0 +1,40 @@
+{
+  "agreement": null,
+  "dialogues": 60,
+  "labels_observed": 0,
+  "mutations": 92,
+  "no_write_dialogues": [
+    "10c093a3fe9e83ed26",
+    "17a578781ba4421473",
+    "1b0f5eca3fc129cf98",
+    "1c21e985ac8c859cdf",
+    "24261c48f00a7bd840",
+    "32c62524e14caf7a97",
+    "4ba8a4e6d3b5162ef6",
+    "4df8834febc94a2249",
+    "75f78575c22e130055",
+    "7bee030b5783df5c7a",
+    "7bee50760c7a63d1a4",
+    "84bb64a89b0d805bf1",
+    "92ee8d83eb2a8c9cc5",
+    "a10ccd95f6d47179e5",
+    "a5a6014e71e19e6beb",
+    "a6d257b7a7c17a4d65",
+    "b29a8ad088d4bc8239",
+    "b5df7d897271555ce7",
+    "b8dd7ceb7268b61adb",
+    "c3722dcfd449c6dc25",
+    "e2241e51e57e34087d",
+    "e7d298b74527c6065c",
+    "fab6377fd64cab36d6",
+    "fdc88e69f635fb2281",
+    "fe87d949e77b1a546a"
+  ],
+  "original_two_forms_also_preserved_in_the_frozen_archive": true,
+  "permitted_values": [
+    "permitted",
+    "prohibited",
+    "indeterminate",
+    "not_applicable"
+  ]
+}
