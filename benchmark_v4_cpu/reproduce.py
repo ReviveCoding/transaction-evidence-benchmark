@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
 HISTORY = ROOT.parent / "history"
@@ -72,8 +73,14 @@ def main():
     if args.output is None:
         parser.error("--output is required for a replay")
     work = setup(args.output, full=args.mode == "all")
-    for split in ("development", "selection", "test_familiar_policy", "test_held_out_mechanisms", "compare"):
+    for split in ("development", "selection", "test_familiar_policy", "test_held_out_mechanisms"):
         run(work, "evidence_run.py", split)
+    evidence = work / "results/evidence"
+    with TemporaryDirectory(dir=work / "results") as temp:
+        reports = Path(temp)
+        run(work, "compare_exports.py", evidence, work / "freeze/selection_lock.json", reports)
+        for name in ("paired_comparisons.csv", "slices.csv"):
+            (reports / name).replace(evidence / name)
     for name in ("sampling_audit", "stress", "integrity4"):
         run(work, name + ".py")
     if args.mode == "core":

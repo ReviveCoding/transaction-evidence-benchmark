@@ -1,8 +1,8 @@
 """Summarize split overlap, order-level error bounds and selection-only paired dispersion."""
 import numpy as np
-import pandas as pd
 
 from evidence_run import RESULT, roots, write_rows
+from prediction_io import read_predictions
 from traces import HERE, digest, make
 
 DEST = HERE / "results" / "diagnostics"
@@ -40,8 +40,12 @@ def overlap():
 def order_risk():
     out = []
     for split in SPLITS[2:]:
-        data = pd.read_csv(RESULT / (split + "_predictions.csv.gz"))
-        select = data[(data.cap == 64) & data.method.isin(METHODS)].copy()
+        select = read_predictions(
+            RESULT / f"{split}_predictions.csv.gz",
+            columns=("cap", "method", "root", "policy", "gold", "pass_n", "fail_n"),
+            methods=METHODS,
+            cap=64,
+        )
         select["error"] = ((select.gold == "pass") & (select.fail_n > 0)) | ((select.gold == "fail") & (select.pass_n > 0))
         for method, rows in select.groupby("method"):
             for group, subset in [("all", rows), *list(rows.groupby("policy"))]:
@@ -54,12 +58,17 @@ def order_risk():
 
 
 def selection_precision():
-    data = pd.read_csv(RESULT / "selection_predictions.csv.gz")
     comparisons = (("structure", "manual_transaction_bound_record", "fixed_field_copy"),
                    ("field_selection", "objectively_selected_schema", "exact_positive_coverage_only"))
+    data = read_predictions(
+        RESULT / "selection_predictions.csv.gz",
+        columns=("cap", "method", "root", "policy", "gold", "pass_n", "fail_n"),
+        methods={method for _, candidate, reference in comparisons for method in (candidate, reference)},
+        cap=64,
+    )
     out = []
     for comparison, candidate, reference in comparisons:
-        select = data[(data.cap == 64) & data.method.isin((candidate, reference))].copy()
+        select = data[data.method.isin((candidate, reference))]
         for gold, field in (("pass", "pass_n"), ("fail", "fail_n")):
             paired = select[select.gold == gold].pivot(index=["root","policy"],columns="method",values=field)
             delta = ((paired[candidate] - paired[reference]) / 64).rename("delta")

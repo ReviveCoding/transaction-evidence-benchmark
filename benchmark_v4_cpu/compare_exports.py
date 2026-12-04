@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
+
+from prediction_io import read_predictions
 
 
 CAPS = (32, 64, 128)
@@ -100,8 +101,7 @@ def run(predictions: Path, lock: Path, output: Path) -> None:
         required = {method for _, _, method in cases}
         required.update(refs[str(cap)][key] for _, key, _ in cases for cap in CAPS)
         path = predictions / f"{source}_predictions.csv.gz"
-        with pd.read_csv(path, usecols=COLUMNS, chunksize=32768) as reader:
-            frame = pd.concat([chunk[chunk.method.isin(required)] for chunk in reader], ignore_index=True)
+        frame = read_predictions(path, columns=COLUMNS, methods=required)
         frame.sort_values(["root", "gold"], inplace=True)
         blocks = {key: group for key, group in frame.groupby(["cap", "method"], sort=False)}
         for case, ref_key, method in cases:

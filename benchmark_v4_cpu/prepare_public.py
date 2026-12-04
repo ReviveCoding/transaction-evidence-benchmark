@@ -1,12 +1,12 @@
 """Fetch pinned inputs. Model weights and binaries are cached outside the evidence package."""
-import gzip
 import hashlib
 import json
-import shutil
+import os
 import tarfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
@@ -16,28 +16,46 @@ SCHEMA = 'e2a68a15cd490750fd6b95e604e4054d7d978d1f'
 TRAJ = '5b04f98b1995ec758d9aba70940d17bb7d2d169b'
 TAU = 'c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4'
 
+def file_checksum(path, git_blob):
+    with path.open("rb") as stream:
+        if not git_blob:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+        # A Git blob ID includes the size before the first payload byte.
+        hasher = hashlib.sha1(f"blob {os.fstat(stream.fileno()).st_size}\0".encode())
+        while chunk := stream.read(1 << 20):
+            hasher.update(chunk)
+        return hasher.hexdigest()
+
+
 def fetch(url, path, wanted=None, git_blob=False):
-    path.parent.mkdir(parents=True,exist_ok=True)
-    def verified(f):
-        if not wanted: return f.is_file()
-        if not f.is_file():return False
-        h=hashlib.sha1() if git_blob else hashlib.sha256()
-        if git_blob:h.update(('blob '+str(f.stat().st_size)+'\0').encode())
-        with f.open('rb') as inp:
-            for chunk in iter(lambda:inp.read(2**20),b''):h.update(chunk)
-        return h.hexdigest()==wanted
-    if verified(path):return path
-    tmp=path.with_suffix(path.suffix+'.partial')
-    for attempt in range(4):
-        try:
-            u=url + (('&' if '?' in url else '?')+'fresh='+str(int(time.time())) if attempt else '')
-            with urlopen(Request(u,headers={'User-Agent':'Benchmark-research-v4'}),timeout=100) as response, tmp.open('wb') as out:
-                shutil.copyfileobj(response,out,length=2**20)
-            if not verified(tmp):raise ValueError('digest mismatch '+path.name)
-            tmp.replace(path); return path
-        except (OSError,ValueError) as e:
-            if attempt==3:raise
-            time.sleep(attempt+1)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_file() and (wanted is None or file_checksum(path, git_blob) == wanted):
+        return path
+    with TemporaryDirectory(dir=path.parent) as folder:
+        pending = Path(folder) / path.name
+        for attempt in range(4):
+            address = url
+            if attempt:
+                separator = "&" if "?" in url else "?"
+                address += f"{separator}fresh={int(time.time())}"
+            try:
+                hasher = hashlib.sha256() if wanted is not None and not git_blob else None
+                request = Request(address, headers={"User-Agent": "Benchmark-research-v4"})
+                with urlopen(request, timeout=100) as response, pending.open("wb") as out:
+                    while chunk := response.read(1 << 20):
+                        out.write(chunk)
+                        if hasher is not None:
+                            hasher.update(chunk)
+                if wanted is not None:
+                    actual = hasher.hexdigest() if hasher is not None else file_checksum(pending, git_blob)
+                    if actual != wanted:
+                        raise ValueError(f"Digest mismatch for {path.name}")
+                pending.replace(path)
+                return path
+            except (OSError, ValueError):
+                if attempt == 3:
+                    raise
+                time.sleep(attempt + 1)
 
 def model(entry):
     f=fetch('https://huggingface.co/{repo}/resolve/{revision}/{filename}?download=true'.format(**entry),CACHE/entry['filename'],entry['sha256'])

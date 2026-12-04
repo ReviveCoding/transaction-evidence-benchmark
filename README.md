@@ -27,7 +27,7 @@ python scripts/compare_core.py ./new_core_run
 
 Use a new or empty output directory. The verifier aggregates 360,000 stored prediction vectors and 3,864 recorded synthetic model completions. The replay regenerates the selection, test and fault results from scratch. The comparison checks 29 files, including decompressed prediction payloads, and the development statistics after removing elapsed time. Instructions for rerunning the external datasets and model inference are in the [reproduction guide](benchmark_v4_cpu/README.md).
 
-To regenerate the paired estimates and subgroup rates alone, run the following command from the repository root. It reads each test export once.
+To regenerate the paired estimates and subgroup rates alone, run the following command from the repository root. It uses the same comparison code as the core and full replays and reads each test export once.
 
 ```bash
 python benchmark_v4_cpu/compare_exports.py benchmark_v4_cpu/results/evidence \
@@ -36,7 +36,7 @@ python benchmark_v4_cpu/compare_exports.py benchmark_v4_cpu/results/evidence \
 
 ## Continuous integration and delivery
 
-GitHub Actions runs the integrity checks and independent CPU replay on pull requests, pushes to main and version tags. Manual runs are also available. A pushed version tag publishes the tagged source, results, reports and original checksums as a ZIP after the replay passes. The release includes a SHA-256 file for the downloadable ZIP. Download both assets for the same tag and run `sha256sum --check transaction-evidence-benchmark-v4.0.1.sha256` for v4.0.1. [Workflow](.github/workflows/benchmark.yml)
+GitHub Actions runs the integrity checks and independent CPU replay on pull requests, pushes to main and version tags. Manual runs are also available. A pushed version tag publishes the tagged source, results, reports and checksums as a ZIP after the replay passes. Download the ZIP and its SHA-256 file from the same release into an empty directory, then run `sha256sum --check ./*.sha256` there. [Workflow](.github/workflows/benchmark.yml)
 
 ## Evidence and data
 

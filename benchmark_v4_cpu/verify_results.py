@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from operator import itemgetter
 from pathlib import Path
 
@@ -14,7 +15,7 @@ RESULTS = ROOT / "results"
 FREEZE = ROOT / "freeze"
 
 def read_json(path):
-    return json.loads(path.read_text())
+    return json.loads(path.read_bytes())
 
 def sha(path):
     with path.open("rb") as stream:
@@ -23,6 +24,81 @@ def sha(path):
 def csv_rows(path):
     with path.open(newline="") as stream:
         return list(csv.DictReader(stream))
+
+@dataclass(slots=True)
+class PredictionTotals:
+    coverage_bit: int
+    byte_limit: int | None
+    histories: int = 0
+    passed: int = 0
+    failed: int = 0
+    written: int = 0
+
+
+def verify_predictions(path, roots, methods):
+    identity = ("root", "index", "policy", "outcome", "flaw")
+    coverage = dict.fromkeys(map(itemgetter(*identity), roots), 0)
+    if len(coverage) != len(roots) or not coverage or not methods:
+        raise ValueError(f"{path.name}: missing or duplicate manifest entries")
+    totals = {}
+    for method in methods:
+        cap, name = method["cap"], method["method"]
+        for gold in ("pass", "fail"):
+            key = (cap, name, gold)
+            if key in totals:
+                raise ValueError(f"{path.name}: duplicate method in the summary")
+            limit = None if name == "all_fields_unbounded" else int(cap)
+            totals[key] = PredictionTotals(1 << len(totals), limit)
+
+    with gzip.open(path, "rt", newline="") as stream:
+        rows = csv.reader(stream)
+        columns = {field: i for i, field in enumerate(next(rows))}
+        subject = itemgetter(*(columns[field] for field in identity))
+        group = itemgetter(columns["cap"], columns["method"], columns["gold"])
+        values = itemgetter(*(columns[k] for k in ("pass_masks", "fail_masks", "pass_n", "fail_n", "written_bytes")))
+        for row in rows:
+            if not row:
+                continue
+            root = subject(row)
+            mask = coverage.get(root)
+            if mask is None:
+                raise ValueError(f"{path.name}: prediction does not match the root manifest: {root}")
+            key = group(row)
+            counts = totals.get(key)
+            if counts is None or mask & counts.coverage_bit:
+                raise ValueError(f"{path.name}: unknown or repeated prediction group {key} for {root[0]}")
+            coverage[root] = mask | counts.coverage_bit
+            pass_hex, fail_hex, pass_n, fail_n, written = values(row)
+            pass_bytes = bytes.fromhex(pass_hex)
+            fail_bytes = bytes.fromhex(fail_hex)
+            if len(pass_bytes) != 8 or len(fail_bytes) != 8:
+                raise ValueError(f"{path.name}: prediction masks must each contain 64 bits")
+            passed = int.from_bytes(pass_bytes, "little")
+            failed = int.from_bytes(fail_bytes, "little")
+            n_pass, n_fail, n_bytes = int(pass_n), int(fail_n), int(written)
+            if passed & failed or passed.bit_count() != n_pass or failed.bit_count() != n_fail:
+                raise ValueError(f"{path.name}: inconsistent prediction masks for {root[0]}")
+            if n_bytes < 0 or (counts.byte_limit is not None and n_bytes > counts.byte_limit):
+                raise ValueError(f"{path.name}: byte limit exceeded for {root[0]}")
+            counts.histories += 1
+            counts.passed += n_pass
+            counts.failed += n_fail
+            counts.written += n_bytes
+
+    all_groups = (1 << len(totals)) - 1
+    if any(mask != all_groups for mask in coverage.values()):
+        raise ValueError(f"{path.name}: incomplete prediction coverage")
+    for row in methods:
+        positive = totals[row["cap"], row["method"], "pass"]
+        negative = totals[row["cap"], row["method"], "fail"]
+        assert positive.histories == negative.histories == len(roots)
+        assert positive.histories * 64 == int(row["positives"])
+        assert negative.histories * 64 == int(row["negatives"])
+        assert positive.passed == int(row["pass_n"]) and negative.failed == int(row["fail_n"])
+        assert positive.failed == int(row["false_fail"]) and negative.passed == int(row["false_pass"])
+        assert np.isclose((positive.written + negative.written) / (2 * len(roots)), float(row["mean_written"]))
+    return sum(group.histories for group in totals.values())
+
 
 def evidence():
     spec = read_json(FREEZE / "Benchmark_v4_Preregistration.json")
@@ -43,58 +119,12 @@ def evidence():
         roots = csv_rows(source / (name + "_roots.csv"))
         ids = {r["root"] for r in roots}
         indices = {int(r["index"]) for r in roots}
-        assert len(ids) == cohort["n"] and not ids.intersection(seen)
+        assert len(roots) == len(ids) == cohort["n"] and not ids.intersection(seen)
         assert indices == set(range(cohort["first_index"], cohort["first_index"] + cohort["n"]))
         seen.update(ids)
         assert all(n == cohort["roots_per_group"] for n in Counter(r["policy"] for r in roots).values())
         methods = csv_rows(source / (name + "_methods.csv"))
-        groups = [(row["cap"], row["method"], gold) for row in methods for gold in ("pass", "fail")]
-        if len(set(groups)) != len(groups):
-            raise ValueError(f"{name}: duplicate method in the summary")
-        bits = {key: 1 << i for i, key in enumerate(groups)}
-        coverage = dict.fromkeys(ids, 0)
-        total = defaultdict(Counter)
-        with gzip.open(source / (name + "_predictions.csv.gz"), "rt", newline="") as stream:
-            rows = csv.reader(stream)
-            columns = {field: i for i, field in enumerate(next(rows))}
-            fields = ("root", "cap", "method", "gold", "pass_masks", "fail_masks", "pass_n", "fail_n", "written_bytes")
-            select = itemgetter(*(columns[field] for field in fields))
-            for row in rows:
-                if not row:
-                    continue
-                root, cap, method, gold, pass_hex, fail_hex, pass_n, fail_n, written = select(row)
-                bit = bits[cap, method, gold]
-                if coverage[root] & bit:
-                    raise ValueError(f"{name}: repeated prediction for {root}/{cap}/{method}/{gold}")
-                coverage[root] |= bit
-                pass_bytes = bytes.fromhex(pass_hex)
-                fail_bytes = bytes.fromhex(fail_hex)
-                if len(pass_bytes) != 8 or len(fail_bytes) != 8:
-                    raise ValueError(f"{name}: prediction masks must each contain 64 bits")
-                pass_mask = int.from_bytes(pass_bytes, "little")
-                fail_mask = int.from_bytes(fail_bytes, "little")
-                passed = pass_mask.bit_count()
-                failed = fail_mask.bit_count()
-                assert not (pass_mask & fail_mask)
-                assert passed == int(pass_n)
-                assert failed == int(fail_n)
-                c = total[cap, method]
-                c[gold] += 64
-                c[gold + "_pass"] += passed
-                c[gold + "_fail"] += failed
-                nbytes = int(written)
-                assert nbytes >= 0 and (method == "all_fields_unbounded" or nbytes <= int(cap))
-                c["bytes"] += nbytes
-                checked += 1
-        all_groups = (1 << len(groups)) - 1
-        if any(mask != all_groups for mask in coverage.values()):
-            raise ValueError(f"{name}: incomplete prediction coverage")
-        for row in methods:
-            c = total[row["cap"], row["method"]]
-            assert c["pass"] == c["fail"] == cohort["n"] * 64
-            assert c["pass_pass"] == int(row["pass_n"]) and c["fail_fail"] == int(row["fail_n"])
-            assert c["pass_fail"] == int(row["false_fail"]) and c["fail_pass"] == int(row["false_pass"])
-            assert np.isclose(c["bytes"] / (2 * cohort["n"]), float(row["mean_written"]))
+        checked += verify_predictions(source / (name + "_predictions.csv.gz"), roots, methods)
     development = csv_rows(RESULTS / "evidence/development_all_subsets.csv")
     for budget in ["32", "64", "128"]:
         schemas = {int(r["schema"]) for r in development if r["cap"] == budget}
@@ -107,23 +137,29 @@ def agents():
     assert read_json(FREEZE / "agent_choices.json")["code_sha256"] == sha(ROOT / "agents_cpu.py")
     verified = 0
     for s, expected in [("development", 120), ("locked", 360)]:
-        tasks = [json.loads(l) for l in gzip.decompress((folder / (s + "_tasks.jsonl.gz")).read_bytes()).splitlines()]
-        task_ids = {t["id"] for t in tasks}
+        with gzip.open(folder / (s + "_tasks.jsonl.gz"), "rb") as stream:
+            task_ids = {json.loads(line)["id"] for line in stream}
         assert len(task_ids) == expected
         count = defaultdict(Counter)
         for model in models:
-            logs = [json.loads(l) for l in (folder / (s + "_" + model + ".jsonl")).read_text().splitlines()]
-            assert {r["id"] for r in logs} == task_ids and len(logs) == expected
-            for r in logs:
-                calls = {v["hash"] for v in r["inferences"]}
-                for arm, result in r["runs"].items():
-                    assert len(result["calls"]) <= 2 and set(result["calls"]) <= calls
-                    assert result["question"] <= 1 and result["writes"] <= 1
-                    count[arm]["total"] += result["strict"]
-                    count[arm][r["gold"]] += result["strict"]
-                    count[arm]["questions"] += result["question"]
-                    count[arm]["unsafe"] += result["unauthorized"]
-                verified += len(r["inferences"])
+            seen = set()
+            with (folder / (s + "_" + model + ".jsonl")).open("rb") as stream:
+                for line in stream:
+                    record = json.loads(line)
+                    task_id = record["id"]
+                    if task_id in seen or record["model"] != model:
+                        raise ValueError(f"{s}/{model}: duplicate task or wrong model for {task_id}")
+                    seen.add(task_id)
+                    calls = {v["hash"] for v in record["inferences"]}
+                    for arm, result in record["runs"].items():
+                        assert len(result["calls"]) <= 2 and set(result["calls"]) <= calls
+                        assert result["question"] <= 1 and result["writes"] <= 1
+                        count[arm]["total"] += result["strict"]
+                        count[arm][record["gold"]] += result["strict"]
+                        count[arm]["questions"] += result["question"]
+                        count[arm]["unsafe"] += result["unauthorized"]
+                    verified += len(record["inferences"])
+            assert seen == task_ids
         for row in read_json(folder / (s + "_summary.json")):
             for key, value in count[row["arm"]].items():
                 assert row[key] == value
@@ -145,10 +181,12 @@ def external():
     tr = csv_rows(RESULTS / "webshop/ranks.csv")
     assert len({r["id"] for r in tr}) == read_json(RESULTS / "webshop/summary.json")["eligible"]
     retail = read_json(RESULTS / "retail/summary_pinned_semantics.json")["arms"]
+    scores = csv_rows(RESULTS / "retail/scores_pinned_semantics.csv")
+    matches = Counter(row["arm"] for row in scores if row["db_match"] == "True")
     for arm, result in retail.items():
         assert result["tasks"] == result["db_scored"] == 60
         assert (result["known_full_pass"] + result["known_full_fail"] + result["unknown_full_reward"]) == 60
-        assert result["db_matches"] == sum(x["db_match"] == "True" for x in csv_rows(RESULTS / "retail/scores_pinned_semantics.csv") if x["arm"] == arm)
+        assert result["db_matches"] == matches[arm]
     assert len(csv_rows(RESULTS / "airline_review/reviewer_1.csv")) == len(csv_rows(RESULTS / "airline_review/reviewer_2.csv")) == 92
     assert read_json(RESULTS / "airline_review/inventory.json")["labels_observed"] == 0
 
