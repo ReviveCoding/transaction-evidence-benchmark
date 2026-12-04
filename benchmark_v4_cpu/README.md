@@ -4,7 +4,7 @@
 
 ## 실행
 
-원 실행 환경은 Linux x86-64, Python 3.12.14, SQLite 3.53.1, Node 24.22.3이다. 전체 재실행은 공개 배포본에 접근할 수 있는 인터넷과 npm이 필요하다. Python 라이브러리를 설치한 뒤 기존 결과 검산과 거래 증거 재실험은 오프라인에서 진행할 수 있다. 아래 명령은 각각 독립적으로 사용할 수 있다.
+원 실행 환경은 Linux x86-64, Python 3.12.14, SQLite 3.53.1, Node 24.22.3이다. `verify`와 `core`는 NumPy와 pandas를 설치하면 오프라인에서 실행할 수 있다. 아래 설치 명령은 `all`에 쓰는 jsonschema와 Pydantic도 설치한다. `all`은 인터넷과 npm을 사용하며, 필요한 v2 자료를 동봉된 v3 보존본에서 꺼낸다.
 
 ```sh
 python -m pip install -r benchmark_v4_cpu/requirements.txt

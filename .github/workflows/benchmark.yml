@@ -29,10 +29,11 @@ jobs:
       - name: Check the frozen files and saved results
         run: |
           sha256sum --check --strict --quiet SHA256SUMS
-          python history/analysis/verify_originals.py
           python -m compileall -q benchmark_v4_cpu scripts
           python -m unittest discover -s tests
           python benchmark_v4_cpu/reproduce.py verify
+      - name: Verify the ten historical sources and reproduce their 17 evidence files
+        run: python history/reproduce.py
       - name: Match the paired estimates and subgroup rates from the prediction exports
         run: |
           evidence=benchmark_v4_cpu/results/evidence

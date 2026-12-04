@@ -9,6 +9,7 @@ from zipfile import ZipFile
 
 import numpy as np
 from audit_missing import OUT, ROOT, csv_file
+from verify_originals import open_original
 
 
 def csv_rows(z, name):
@@ -132,7 +133,7 @@ def main():
         data["transport_breakeven"]=dict(requests_saved=calls,extra_source_reads=reads,
                     bytes_saved=raw["fixed_individual_bytes"]-raw["fixed_compact_bytes"],
                     min_request_to_read_unit_cost_if_bytes_free=reads/calls)
-    with ZipFile(ROOT/"originals/Benchmark_v2_Experiment_Results.zip") as z:
+    with open_original("Benchmark_v2_Experiment_Results.zip") as source, ZipFile(source) as z:
         slices=csv_rows(z,"benchmark_v2/results/slices.csv")
         paired=defaultdict(dict)
         for r in slices:

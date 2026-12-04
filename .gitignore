@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 /benchmark_v4_runtime/
 /baseline_inputs/
+/history/originals/Benchmark_v2_Experiment_Results.zip
 /new_core_run/
 /new_full_run/
 /paired-reports/

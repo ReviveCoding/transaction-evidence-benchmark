@@ -18,7 +18,10 @@ BASELINE_ARCHIVES = (
     "Benchmark_v2_Experiment_Results.zip",
     "Benchmark_v3_Reproducibility.zip",
 )
-PROTOCOL = ("Benchmark_v4_Preregistration.json", "Benchmark_v4_Followup_Experiment_Design_KO.md")
+CORE_CHECKS = ("sampling_audit", "stress", "integrity4")
+FULL_CHECKS = ("legacy_checks", "public_rules", "webshop", "public_traj_replay", "public_retail",
+               "retail_score", "retail_scope_replay", "public_question_check", "secondary_analysis",
+               "verify_results")
 
 
 def copy_verified(source, destination, expected):
@@ -37,21 +40,32 @@ def setup(target, full=False):
         raise ValueError(f"Output directory must be new or empty: {target}")
     work = target / ROOT.name
     work.mkdir(parents=True)
-    for source in ROOT.glob("*.py"):
-        shutil.copy2(source, work / source.name)
-    shutil.copytree(ROOT / "vendor", work / "vendor", ignore=shutil.ignore_patterns("__pycache__"))
+    modules = ("evidence_run", "traces", "codec4", "prediction_io", "compare_exports", *CORE_CHECKS)
+    vendors = ("v2", "v3")
+    if full:
+        modules += ("prepare_public", "agents_cpu", *FULL_CHECKS)
+        vendors += ("native", "retailbench")
+    for name in modules:
+        shutil.copy2(ROOT / (name + ".py"), work)
+    for name in vendors:
+        destination = work / "vendor" / name
+        destination.mkdir(parents=True)
+        for source in (ROOT / "vendor" / name).glob("*.py"):
+            shutil.copy2(source, destination)
     (work / "freeze").mkdir()
-    for name in PROTOCOL:
-        shutil.copy2(ROOT / "freeze" / name, work / "freeze" / name)
+    shutil.copy2(ROOT / "freeze/Benchmark_v4_Preregistration.json", work / "freeze")
 
     hashes = json.loads((HISTORY / "preservation/evidence_sha256.json").read_bytes())
     copy_verified(HISTORY / WITNESSES, target / "history" / WITNESSES, hashes[WITNESSES.name])
     if full:
-        shutil.copytree(ROOT / "inputs", work / "inputs")
-        sources = json.loads((HISTORY / "preservation/source_sha256.json").read_bytes())
-        hashes = {source["name"]: source["sha256"] for source in sources}
-        for name in BASELINE_ARCHIVES:
-            copy_verified(HISTORY / "originals" / name, target / "baseline_inputs" / name, hashes[name])
+        # Seed a fresh replay only with the published inputs, even after a download in the checkout.
+        prefix = ROOT.name + "/inputs/"
+        for line in (ROOT.parent / "SHA256SUMS").read_text().splitlines():
+            checksum, name = line.split("  ", 1)
+            if name.startswith(prefix):
+                copy_verified(ROOT.parent / name, work / "inputs" / name.removeprefix(prefix), checksum)
+        subprocess.run([sys.executable, str(HISTORY / "analysis/verify_originals.py"),
+                        "--export-to", str(target / "baseline_inputs"), *BASELINE_ARCHIVES], check=True)
     return work
 
 
@@ -81,7 +95,7 @@ def main():
         run(work, "compare_exports.py", evidence, work / "freeze/selection_lock.json", reports)
         for name in ("paired_comparisons.csv", "slices.csv"):
             (reports / name).replace(evidence / name)
-    for name in ("sampling_audit", "stress", "integrity4"):
+    for name in CORE_CHECKS:
         run(work, name + ".py")
     if args.mode == "core":
         return
@@ -95,9 +109,7 @@ def main():
                    check=True, env=env)
     for split in ("development", "locked"):
         run(work, "agents_cpu.py", split)
-    for name in ("legacy_checks", "public_rules", "webshop", "public_traj_replay", "public_retail",
-                 "retail_score", "retail_scope_replay", "public_question_check", "secondary_analysis",
-                 "verify_results"):
+    for name in FULL_CHECKS:
         run(work, name + ".py")
 
 

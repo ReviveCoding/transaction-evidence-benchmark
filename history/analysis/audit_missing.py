@@ -9,6 +9,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from zipfile import ZipFile
 
+from verify_originals import open_original
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "evidence"
@@ -25,7 +27,7 @@ def original_modules():
         for archive_name, (folder, names) in files.items():
             path = Path(directory) / folder
             path.mkdir()
-            with ZipFile(ROOT / "originals" / archive_name) as archive:
+            with open_original(archive_name) as source, ZipFile(source) as archive:
                 for name in names:
                     (path / name).write_bytes(archive.read(folder + "/" + name))
             sys.path.insert(0, str(path))

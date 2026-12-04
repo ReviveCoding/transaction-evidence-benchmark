@@ -15,7 +15,7 @@ Each evidence test uses 2,000 distinct root orders, two opposite-label histories
 
 ## Reproduce
 
-Use Python 3.12 on Linux and run from the repository root. The stored-result checks and fresh core replay require NumPy and pandas. The offline core reads a 119 KiB witness table from the historical evidence. The full replay also uses three archived studies.
+Use Python 3.12 on Linux and run from the repository root. The stored-result checks and offline core replay require NumPy and pandas. The core reads a 119 KiB historical witness table. The full replay stages three studies, extracting the v2 ZIP from the v3 archive.
 
 ```bash
 python -m pip install --constraint benchmark_v4_cpu/requirements.txt numpy pandas
