@@ -8,11 +8,12 @@ from pathlib import Path
 import numpy as np
 
 from prediction_io import read_predictions
+from verify_results import RESULTS, csv_rows, verify_predictions
 
 
 CAPS = (32, 64, 128)
 DIMENSIONS = ("policy", "outcome", "flaw")
-COLUMNS = ("root", "gold", *DIMENSIONS, "cap", "method", "pass_n", "fail_n")
+COLUMNS = ("root", "gold", *DIMENSIONS, "cap", "method", "pass_n", "fail_n", "pass_masks", "fail_masks")
 CASES = {
     "test_familiar_policy": (
         ("structure_familiar", "structure", "manual_transaction_bound_record"),
@@ -58,6 +59,24 @@ def intervals(deltas, policies):
     return np.quantile(draws * 100, [.05 / 3, .025, .975], axis=1)
 
 
+def validate_counts(frame):
+    """Guard direct callers as well as the manifest-checked CSV entry point."""
+    fields = ["pass_masks", "fail_masks", "pass_n", "fail_n"]
+    if not set(fields).issubset(frame.columns):
+        raise ValueError("Prediction masks and counts are required")
+    for pass_hex, fail_hex, n_pass, n_fail in frame[fields].itertuples(index=False, name=None):
+        if not all(isinstance(x, str) and len(x) == 16 for x in (pass_hex, fail_hex)):
+            raise ValueError("Prediction masks must each contain 64 bits")
+        passed, failed = bytes.fromhex(pass_hex), bytes.fromhex(fail_hex)
+        if len(passed) != 8 or len(failed) != 8:
+            raise ValueError("Prediction masks must each contain 64 bits")
+        passed = int.from_bytes(passed, "little")
+        failed = int.from_bytes(failed, "little")
+        if (not all(type(n) is int for n in (n_pass, n_fail)) or passed & failed
+                or passed.bit_count() != n_pass or failed.bit_count() != n_fail):
+            raise ValueError("Counts and disjoint prediction masks must agree")
+
+
 def compare_case(blocks, case, ref_key, method, references, records, slices):
     for cap in CAPS:
         ref = references[str(cap)][ref_key]
@@ -65,6 +84,8 @@ def compare_case(blocks, case, ref_key, method, references, records, slices):
             sub, baseline = blocks[cap, method], blocks[cap, ref]
         except KeyError as error:
             raise ValueError(f"Missing prediction group for {case}/{cap}: {error}") from error
+        validate_counts(sub)
+        validate_counts(baseline)
         positive, negative = matched_rows(sub, baseline)
         deltas = []
         for gold, column, mask in (("pass", "pass_n", positive), ("fail", "fail_n", negative)):
@@ -101,6 +122,10 @@ def run(predictions: Path, lock: Path, output: Path) -> None:
         required = {method for _, _, method in cases}
         required.update(refs[str(cap)][key] for _, key, _ in cases for cap in CAPS)
         path = predictions / f"{source}_predictions.csv.gz"
+        # A paired comparison alone cannot detect an order missing from both arms.
+        manifest = RESULTS / "evidence"
+        verify_predictions(path, csv_rows(manifest / f"{source}_roots.csv"),
+                           csv_rows(manifest / f"{source}_methods.csv"))
         frame = read_predictions(path, columns=COLUMNS, methods=required)
         frame.sort_values(["root", "gold"], inplace=True)
         blocks = {key: group for key, group in frame.groupby(["cap", "method"], sort=False)}
