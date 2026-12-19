@@ -1,6 +1,7 @@
 import hashlib
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -60,6 +61,13 @@ class ReplayLayoutTests(unittest.TestCase):
             work = reproduce.setup(Path(tmp))
             self.assertEqual({p.name for p in (work / "vendor").iterdir()}, {"v2", "v3"})
             self.assertTrue((work / "integrity4.py").is_file())
+            # Import from the staged tree without inheriting the checkout's module path.
+            subprocess.run(
+                [sys.executable, "-I", "-c",
+                 "import sys; sys.path.insert(0, sys.argv[1]); import compare_exports", str(work)],
+                check=True,
+                cwd=work,
+            )
             self.assertFalse((work / "agents_cpu.py").exists())
             self.assertFalse((work / "inputs").exists())
             self.assertFalse((work.parent / "baseline_inputs").exists())
