@@ -41,10 +41,11 @@ def setup(target, full=False):
         raise ValueError(f"Output directory must be new or empty: {target}")
     work = target / ROOT.name
     work.mkdir(parents=True)
-    modules = ("evidence_run", "traces", "codec4", "prediction_io", "compare_exports", *CORE_CHECKS)
+    modules = ("evidence_run", "traces", "codec4", "prediction_io", "verify_results", "compare_exports", *CORE_CHECKS)
     vendors = ("v2", "v3")
     if full:
         modules += ("prepare_public", "agents_cpu", "model_transport", *FULL_CHECKS)
+        modules = tuple(dict.fromkeys(modules))
         vendors += ("native", "retailbench")
     for name in modules:
         shutil.copy2(ROOT / (name + ".py"), work)
